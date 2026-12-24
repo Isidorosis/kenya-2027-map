@@ -623,7 +623,23 @@
       color: var(--foreground) !important;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32) !important;
     }
-    .leaflet-popup-content { margin: 10px 12px !important; font-size: 12px !important; line-height: 1.45 !important; }
+    .leaflet-popup-content { margin: 12px 14px !important; font-size: 12px !important; line-height: 1.45 !important; }
+    .leaflet-popup-close-button { color: var(--muted-foreground) !important; font-size: 18px !important; padding: 6px 8px 0 0 !important; }
+    .poi-popup { min-width: 215px; max-width: 260px; }
+    .poi-title { font-weight: 700; font-size: 14px; color: var(--foreground); margin-bottom: 2px; padding-right: 14px; }
+    .poi-sub { font-size: 12px; color: var(--muted-foreground); margin-bottom: 6px; }
+    .poi-coords { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--muted-foreground); margin-bottom: 10px; opacity: 0.9; }
+    .poi-actions { display: flex; gap: 6px; }
+    .poi-btn-primary, .poi-btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 36px; padding: 6px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 600; text-decoration: none !important;
+      transition: opacity 140ms ease;
+    }
+    .poi-btn-primary { flex: 1.4; background: #1a73e8; color: #ffffff !important; }
+    .poi-btn-primary:hover { opacity: 0.92; }
+    .poi-btn-secondary { flex: 1; background: var(--background); color: var(--foreground) !important; border: 1px solid var(--border); }
+    .poi-btn-secondary:hover { opacity: 0.86; }
     .leaflet-tooltip {
       background: rgba(15, 20, 25, 0.88) !important;
       color: #f8fafc !important;
@@ -1023,6 +1039,10 @@
     function gmapsUrl(lat, lon) {
       return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}`;
     }
+    function gmapsDirUrl(lat, lon) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${lat.toFixed(5)},${lon.toFixed(5)}`;
+    }
+    let pendingPopupId = null;
 
     function stopMovingDot() {
       if (animTimer) { clearInterval(animTimer); animTimer = null; }
@@ -1126,6 +1146,7 @@
       // Markers
       const activeDayObj = state.selectedDay ? DAYS.find(d => d.day === state.selectedDay) : null;
       const showDetailMarkers = ['nairobi', 'rift', 'coast'].includes(state.viewId) || state.selectedDay !== null;
+      let markerToReopen = null;
 
       Object.values(POINTS).forEach(pt => {
         if (pt.type === 'hotel' && !state.layers.hotels) return;
@@ -1143,29 +1164,48 @@
         else if (pt.type === 'city_small') { size = 10; bg = '#64748b'; }
 
         const showLabel = state.layers.labels && (isFocused || pt.type === 'hotel' || pt.type === 'airport' || (state.viewId !== 'kenya' && pt.type !== 'city_small'));
+        const hit = Math.max(32, size + 12);
         const html = `
-          <div class="sat-pin-wrap" style="width:${size}px;height:${size}px;">
+          <div class="sat-pin-wrap" style="width:${hit}px;height:${hit}px;">
             ${isFocused ? '<div class="sat-pin-ring"></div>' : ''}
             <div class="sat-pin-dot" style="width:${size}px;height:${size}px;background:${bg};font-size:${pt.badge ? 11 : 10}px;">${label}</div>
-            ${showLabel ? `<span class="sat-pin-label">${pt.short || pt.name}</span>` : ''}
+            ${showLabel ? `<span class="sat-pin-label" style="top:calc(50% + ${size / 2 + 4}px);">${pt.short || pt.name}</span>` : ''}
           </div>`;
 
-        const icon = L.divIcon({ className: '', html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+        const icon = L.divIcon({ className: '', html, iconSize: [hit, hit], iconAnchor: [hit / 2, hit / 2] });
         const marker = L.marker([pt.lat, pt.lon], { icon });
         const coordsTxt = `${Math.abs(pt.lat).toFixed(4)}°${pt.lat >= 0 ? 'N' : 'S'}, ${pt.lon.toFixed(4)}°E`;
         marker.bindPopup(`
-          <div style="min-width:190px">
-            <div style="font-weight:700;font-size:13px;margin-bottom:2px">${pt.name}</div>
-            <div style="color:var(--muted-foreground);margin-bottom:5px">${pt.sub}</div>
-            <div style="font-family:monospace;font-size:11px;color:var(--muted-foreground);margin-bottom:6px">${coordsTxt}</div>
-            <a href="${gmapsUrl(pt.lat, pt.lon)}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Άνοιγμα στο Google Maps ↗</a>
+          <div class="poi-popup">
+            <div class="poi-title">${pt.name}</div>
+            <div class="poi-sub">${pt.sub}</div>
+            <div class="poi-coords">${coordsTxt}</div>
+            <div class="poi-actions">
+              <a class="poi-btn-primary" href="${gmapsUrl(pt.lat, pt.lon)}" target="_blank" rel="noopener">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                Google Maps ↗
+              </a>
+              <a class="poi-btn-secondary" href="${gmapsDirUrl(pt.lat, pt.lon)}" target="_blank" rel="noopener">Οδηγίες ↗</a>
+            </div>
           </div>
-        `);
+        `, { autoPan: true, autoPanPadding: [24, 60], offset: [0, -Math.round(size / 2)] });
         marker.on('click', () => {
-          if (pt.day) selectDay(pt.day, false);
+          pendingPopupId = pt.id;
+          if (pt.day && state.selectedDay !== pt.day) {
+            selectDay(pt.day, false);
+          } else {
+            pendingPopupId = null;
+            marker.openPopup();
+          }
         });
         marker.addTo(markersGroup);
+        if (pendingPopupId === pt.id) markerToReopen = marker;
       });
+
+      if (markerToReopen) {
+        pendingPopupId = null;
+        setTimeout(() => markerToReopen.openPopup(), 0);
+      }
 
       // Header strip & floating chip
       const v = VIEWS.find(x => x.id === state.viewId) || VIEWS[0];
@@ -1277,7 +1317,6 @@
       } else {
         const d = DAYS.find(x => x.day === state.selectedDay);
         const h = d.hotelId ? HOTELS.find(hh => hh.id === d.hotelId) : null;
-        const primaryPt = h ? POINTS[h.pointId] : POINTS[d.focusPoints[0]];
         detail.innerHTML = `
           <div class="detail-top">
             <span class="day-badge">${d.day}η μέρα · ${d.date}</span>
@@ -1292,12 +1331,8 @@
           <div class="detail-foot">
             ${h
               ? `<span class="muted">Διαμονή: <strong style="color:var(--foreground)">${h.name}</strong></span>
-                 <span style="display:flex;gap:0.65rem">
-                   <a href="${h.url}" target="_blank" rel="noopener">Site ↗</a>
-                   <a href="${gmapsUrl(primaryPt.lat, primaryPt.lon)}" target="_blank" rel="noopener">Google Maps ↗</a>
-                 </span>`
-              : `<span class="muted">${d.nightNote}</span>
-                 ${primaryPt ? `<a href="${gmapsUrl(primaryPt.lat, primaryPt.lon)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}`
+                 <a href="${h.url}" target="_blank" rel="noopener">Ιστοσελίδα ↗</a>`
+              : `<span class="muted">${d.nightNote}</span>`
             }
           </div>`;
       }
@@ -1346,9 +1381,7 @@
           </div>
           <p class="muted" style="font-size:0.75rem;margin-top:0.6rem">Πτήσεις EgyptAir βάσει πίνακα σελ. 5. Για την εσωτερική πτήση Ναϊρόμπι ↔ Μαλίντι δεν αναγράφεται ώρα ούτε αεροδρόμιο (JKIA ή Wilson Airport).</p>`;
       } else if (state.refTab === 'hotels') {
-        box.innerHTML = `<div class="hotels-grid">${HOTELS.map(h => {
-          const p = POINTS[h.pointId];
-          return `
+        box.innerHTML = `<div class="hotels-grid">${HOTELS.map(h => `
             <div class="hotel-card">
               <div>
                 <div class="muted" style="font-size:0.75rem;font-weight:600">${h.city}</div>
@@ -1358,13 +1391,9 @@
               </div>
               <div class="hotel-foot">
                 <button type="button" data-focus-day="${h.day}" style="font-weight:600;color:var(--primary)">Δες στον χάρτη</button>
-                <span style="display:flex;gap:0.55rem">
-                  <a href="${gmapsUrl(p.lat, p.lon)}" target="_blank" rel="noopener">Maps ↗</a>
-                  <a href="${h.url}" target="_blank" rel="noopener">Site ↗</a>
-                </span>
+                <a href="${h.url}" target="_blank" rel="noopener">Site ↗</a>
               </div>
-            </div>`;
-        }).join('')}</div>`;
+            </div>`).join('')}</div>`;
         box.querySelectorAll('button[data-focus-day]').forEach(btn => {
           btn.addEventListener('click', () => {
             stopTour();
