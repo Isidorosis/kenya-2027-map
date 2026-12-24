@@ -447,11 +447,8 @@
         <!-- Day Pills Grid -->
         <div id="dayPills" class="grid grid-cols-5 gap-1.5"></div>
 
-        <!-- Selected Day Detail Card -->
-        <div id="dayDetail" class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-2.5"></div>
-
         <!-- Compact Prev / Next Controls -->
-        <div class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center justify-between gap-2">
           <button id="prevDayBtn" type="button" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer">
             ← Προηγούμενη
           </button>
@@ -459,6 +456,9 @@
             Επόμενη →
           </button>
         </div>
+
+        <!-- Selected Day Detail Card -->
+        <div id="dayDetail" class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-2.5"></div>
 
         <!-- Scrollable Quick Overview List -->
         <div id="dayList" class="hidden lg:block max-h-[270px] overflow-y-auto thin-scroll pr-1 space-y-1.5 border-t border-[var(--card-border)] pt-2.5"></div>
