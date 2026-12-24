@@ -650,20 +650,19 @@
     }
     .leaflet-popup-content { margin: 12px 14px !important; font-size: 12px !important; line-height: 1.45 !important; }
     .leaflet-popup-close-button { color: var(--muted-foreground) !important; font-size: 18px !important; padding: 6px 8px 0 0 !important; }
-    .poi-popup { min-width: 215px; max-width: 260px; }
+    .poi-popup { min-width: 195px; max-width: 245px; }
     .poi-title { font-weight: 700; font-size: 14px; color: var(--foreground); margin-bottom: 2px; padding-right: 14px; }
-    .poi-sub { font-size: 12px; color: var(--muted-foreground); margin-bottom: 6px; }
-    .poi-coords { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--muted-foreground); margin-bottom: 10px; opacity: 0.9; }
+    .poi-sub { font-size: 12px; color: var(--muted-foreground); margin-bottom: 10px; }
     .poi-actions { display: flex; gap: 6px; }
     .poi-btn-primary, .poi-btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-height: 36px; padding: 6px 10px; border-radius: 10px;
+      min-height: 36px; border-radius: 10px;
       font-size: 12px; font-weight: 600; text-decoration: none !important;
       transition: opacity 140ms ease;
     }
-    .poi-btn-primary { flex: 1.4; background: #1a73e8; color: #ffffff !important; }
+    .poi-btn-primary { flex: 1; padding: 6px 12px; background: #1a73e8; color: #ffffff !important; }
     .poi-btn-primary:hover { opacity: 0.92; }
-    .poi-btn-secondary { flex: 1; background: var(--background); color: var(--foreground) !important; border: 1px solid var(--border); }
+    .poi-btn-secondary { flex: 0 0 40px; width: 40px; padding: 0; background: var(--background); color: var(--foreground) !important; border: 1px solid var(--border); }
     .poi-btn-secondary:hover { opacity: 0.86; }
     .leaflet-tooltip {
       background: rgba(15, 20, 25, 0.88) !important;
@@ -1207,18 +1206,18 @@
 
         const icon = L.divIcon({ className: '', html, iconSize: [hit, hit], iconAnchor: [hit / 2, hit / 2] });
         const marker = L.marker([pt.lat, pt.lon], { icon });
-        const coordsTxt = `${Math.abs(pt.lat).toFixed(4)}°${pt.lat >= 0 ? 'N' : 'S'}, ${pt.lon.toFixed(4)}°E`;
         marker.bindPopup(`
           <div class="poi-popup">
             <div class="poi-title">${pt.name}</div>
             <div class="poi-sub">${pt.sub}</div>
-            <div class="poi-coords">${coordsTxt}</div>
             <div class="poi-actions">
               <a class="poi-btn-primary" href="${gmapsUrl(pt)}" target="_blank" rel="noopener">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-                Google Maps ↗
+                Maps
               </a>
-              <a class="poi-btn-secondary" href="${gmapsDirUrl(pt)}" target="_blank" rel="noopener">Οδηγίες ↗</a>
+              <a class="poi-btn-secondary" href="${gmapsDirUrl(pt)}" target="_blank" rel="noopener" aria-label="Οδηγίες" title="Οδηγίες">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12z"/><path d="M9 14v-2a2 2 0 0 1 2-2h4"/><path d="m13 8 2 2-2 2"/></svg>
+              </a>
             </div>
           </div>
         `, { autoPan: true, autoPanPadding: [24, 60], offset: [0, -Math.round(size / 2)] });
