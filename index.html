@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Κένυα 2027" />
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b45309'/%3E%3Cpath d='M32 12c-8.8 0-16 7.2-16 16 0 11 16 24 16 24s16-13 16-24c0-8.8-7.2-16-16-16zm0 21a5 5 0 1 1 0-10 5 5 0 0 1 0 10z' fill='%23fff'/%3E%3C/svg%3E" />
+  <title>Κένυα 2027 – Χάρτης Προγράμματος</title>
+  <style>
+    :root {
+      --background: #f4f1ea;
+      --card: #ffffff;
+      --card-border: #e6e0d4;
+      --border: #d4ccbd;
+      --foreground: #1c1917;
+      --muted-foreground: #57534e;
+      --primary: #b45309;
+      --primary-foreground: #ffffff;
+      --link: #0369a1;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --background: #0f1419;
+        --card: #182027;
+        --card-border: #24303a;
+        --border: #31404d;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #f59e0b;
+        --primary-foreground: #0f172a;
+        --link: #38bdf8;
+        color-scheme: dark;
+      }
+    }
+    :root.dark {
+      --background: #0f1419;
+      --card: #182027;
+      --card-border: #24303a;
+      --border: #31404d;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #f59e0b;
+      --primary-foreground: #0f172a;
+      --link: #38bdf8;
+      color-scheme: dark;
+    }
+    :root.light {
+      --background: #f4f1ea;
+      --card: #ffffff;
+      --card-border: #e6e0d4;
+      --border: #d4ccbd;
+      --foreground: #1c1917;
+      --muted-foreground: #57534e;
+      --primary: #b45309;
+      --primary-foreground: #ffffff;
+      --link: #0369a1;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { background: transparent; border: none; padding: 0; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    a { color: var(--link); }
+    h1, h2, h3, p, ul { margin: 0; }
+    table { border-spacing: 0; }
+
+    /* Layout & Spacing */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-3 { padding-right: 0.75rem; }
+
+    .max-w-7xl {
+      max-width: 80rem;
+      padding-left: calc(0.75rem + env(safe-area-inset-left));
+      padding-right: calc(0.75rem + env(safe-area-inset-right));
+    }
+    .max-w-full { max-width: 100%; }
+    .max-w-\[260px\] { max-width: 260px; }
+    .max-w-\[75\%\] { max-width: 75%; }
+    .max-h-\[270px\] { max-height: 270px; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[560px\] { min-width: 560px; }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-5 { width: 1.25rem; }
+    .w-8 { width: 2rem; }
+    .w-full { width: 100%; }
+    .h-0 { height: 0; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-8 { height: 2rem; }
+    .h-full { height: 100%; }
+
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1\.5 { row-gap: 0.375rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+
+    /* Positioning */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .top-3 { top: 0.75rem; }
+    .left-3 { left: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* Overflow & Lists */
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list-disc { list-style-type: disc; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.05rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .leading-snug { line-height: 1.375; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration: underline; text-underline-offset: 2px; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    /* Colors */
+    .bg-transparent { background-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+
+    /* Borders & Radius */
+    .border { border: 1px solid var(--border); }
+    .border-t { border-width: 1px 0 0 0; border-top-style: solid; border-top-color: var(--border); }
+    .border-t-\[3px\] { border-width: 3px 0 0 0; }
+    .border-b { border-width: 0 0 1px 0; border-bottom-style: solid; border-bottom-color: var(--border); }
+    .border-b-2 { border-width: 0 0 2px 0; border-bottom-style: solid; }
+    .border-collapse { border-collapse: collapse; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .last\:border-b-0:last-child { border-bottom-width: 0; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Effects & Interaction */
+    .opacity-60 { opacity: 0.6; }
+    .opacity-85 { opacity: 0.85; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .shadow-lg { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+    .transition { transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .hover\:bg-\[var\(--background\)\]:hover { background-color: var(--background); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .max-w-7xl {
+        padding-left: calc(1.25rem + env(safe-area-inset-left));
+        padding-right: calc(1.25rem + env(safe-area-inset-right));
+      }
+      .sm\:flex { display: flex; }
+      .sm\:inline { display: inline; }
+      .sm\:hidden { display: none; }
+      .sm\:p-3 { padding: 0.75rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:block { display: block; }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    /* Map Specific Animations */
+    .map-stage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .map-stage.dragging { cursor: grabbing; }
+    .svg-label {
+      paint-order: stroke;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      pointer-events: none;
+    }
+    .route-animated {
+      stroke-dasharray: 10 8;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    /* Better tap feedback on iOS */
+    button, a { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body class="m-0 p-0 antialiased">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+              Ayama Retreats &amp; Holidays
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">
+              03 – 12 Ιουλίου 2027
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            Κένυα – Στη χώρα των Μασάϊ
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            Διαδραστικός χάρτης διαδρομής: Αθήνα → Κάιρο → Ναϊρόμπι → Μασάι Μάρα → Λίμνες Ναϊβάσα &amp; Νακούρου → Μαλίντι / Watamu → Αθήνα
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-center">
+            <div class="text-base font-bold tabular-nums text-[var(--foreground)]">10</div>
+            <div class="text-xs text-[var(--muted-foreground)]">μέρες*</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-center">
+            <div class="text-base font-bold tabular-nums text-[var(--foreground)]">8</div>
+            <div class="text-xs text-[var(--muted-foreground)]">νύχτες</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-center">
+            <div class="text-base font-bold tabular-nums text-[var(--foreground)]">~770</div>
+            <div class="text-xs text-[var(--muted-foreground)]">χλμ οδικώς</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-center">
+            <div class="text-base font-bold tabular-nums text-[var(--foreground)]">~10.130</div>
+            <div class="text-xs text-[var(--muted-foreground)]">χλμ αεροπορ.</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- View Switcher & Controls Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2.5 sm:p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Map View Presets -->
+        <div id="viewTabs" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-0.5 max-w-full whitespace-nowrap" role="tablist" aria-label="Περιοχές χάρτη"></div>
+
+        <!-- Tour & Layer Toggle Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="playBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            <svg id="playIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+            <span id="playLabel">Ξενάγηση</span>
+          </button>
+          <button id="themeToggleBtn" type="button" title="Εναλλαγή φωτεινού/σκοτεινού θέματος" class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm hover:opacity-85 cursor-pointer" aria-label="Εναλλαγή θέματος">◐</button>
+          <button id="layersToggleBtn" type="button" class="inline-flex sm:hidden items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
+            Επίπεδα
+          </button>
+        </div>
+      </div>
+
+      <!-- Layer Toggles Row -->
+      <div id="layersBar" class="hidden sm:flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--card-border)] text-xs">
+        <span class="text-[var(--muted-foreground)] mr-1 font-medium">Εμφάνιση:</span>
+        <button data-layer="roads" class="layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition cursor-pointer"></button>
+        <button data-layer="domesticFlights" class="layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition cursor-pointer"></button>
+        <button data-layer="intlFlights" class="layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition cursor-pointer"></button>
+        <button data-layer="parks" class="layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition cursor-pointer"></button>
+        <button data-layer="hotels" class="layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition cursor-pointer"></button>
+        <button data-layer="cities" class="layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition cursor-pointer"></button>
+      </div>
+    </section>
+
+    <!-- Main Grid: Map + Day Details -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Interactive Map Card -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col">
+        <!-- Map Top Strip -->
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--card-border)] text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="viewBadge" class="inline-block w-2 h-2 rounded-full bg-[var(--primary)] shrink-0"></span>
+            <span id="viewTitle" class="font-semibold text-[var(--foreground)] truncate">Κένυα – Συνολικός χάρτης διαδρομής</span>
+          </div>
+          <span id="viewHint" class="hidden sm:inline text-[var(--muted-foreground)] shrink-0">Σύρετε για μετακίνηση · Ροδέλα για ζουμ</span>
+        </div>
+
+        <!-- SVG Stage -->
+        <div id="mapContainer" class="relative w-full map-stage overflow-hidden" style="aspect-ratio: 16 / 11; min-height: 360px;">
+          <svg id="mapSvg" viewBox="0 0 960 660" class="w-full h-full block" role="img" aria-label="Χάρτης διαδρομής ταξιδιού στην Κένυα"></svg>
+
+          <!-- Floating Zoom Controls -->
+          <div class="absolute top-3 right-3 flex flex-col gap-1.5 z-10">
+            <button id="zoomInBtn" type="button" title="Μεγέθυνση" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-base font-semibold flex items-center justify-center shadow-sm hover:bg-[var(--background)] cursor-pointer">+</button>
+            <button id="zoomOutBtn" type="button" title="Σμίκρυνση" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-base font-semibold flex items-center justify-center shadow-sm hover:bg-[var(--background)] cursor-pointer">−</button>
+            <button id="resetViewBtn" type="button" title="Επαναφορά κάδρου" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold flex items-center justify-center shadow-sm hover:bg-[var(--background)] cursor-pointer">↺</button>
+          </div>
+
+          <!-- Active Day Floating Chip on Map -->
+          <div id="mapActiveChip" class="absolute top-3 left-3 max-w-[75%] px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-sm text-xs z-10 pointer-events-none hidden">
+            <div id="mapActiveChipTitle" class="font-semibold text-[var(--foreground)] truncate"></div>
+            <div id="mapActiveChipSub" class="text-[var(--muted-foreground)] truncate"></div>
+          </div>
+
+          <!-- Dynamic Hover Tooltip -->
+          <div id="mapTooltip" class="hidden absolute z-20 pointer-events-none max-w-[260px] rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg px-3 py-2 text-xs">
+            <div id="ttTitle" class="font-semibold text-[var(--foreground)]"></div>
+            <div id="ttSub" class="text-[var(--muted-foreground)] mt-0.5"></div>
+            <div id="ttMeta" class="text-[var(--muted-foreground)] font-mono mt-1 opacity-85"></div>
+          </div>
+        </div>
+
+        <!-- Legend Bar -->
+        <div id="legendBar" class="px-3.5 py-2.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]"></div>
+      </div>
+
+      <!-- Right Panel: Day-by-Day Itinerary -->
+      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Πρόγραμμα ανά ημέρα</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Επιλέξτε ημέρα για εστίαση στον χάρτη</p>
+          </div>
+          <button id="showAllDaysBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer shrink-0">
+            Όλες
+          </button>
+        </div>
+
+        <!-- Day Pills Grid -->
+        <div id="dayPills" class="grid grid-cols-5 gap-1.5"></div>
+
+        <!-- Selected Day Detail Card -->
+        <div id="dayDetail" class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-2.5"></div>
+
+        <!-- Compact Prev / Next Controls -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="prevDayBtn" type="button" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer">
+            ← Προηγούμενη
+          </button>
+          <button id="nextDayBtn" type="button" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Επόμενη →
+          </button>
+        </div>
+
+        <!-- Scrollable Quick Overview List -->
+        <div id="dayList" class="hidden lg:block max-h-[270px] overflow-y-auto thin-scroll pr-1 space-y-1.5 border-t border-[var(--card-border)] pt-2.5"></div>
+      </aside>
+    </main>
+
+    <!-- Bottom Reference Tabs -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <div class="flex items-center gap-1 px-3 pt-2.5 border-b border-[var(--card-border)] overflow-x-auto thin-scroll whitespace-nowrap">
+        <button data-tab="flights" class="ref-tab px-3.5 py-2 text-xs font-semibold border-b-2 transition cursor-pointer">Πτήσεις (EgyptAir)</button>
+        <button data-tab="hotels" class="ref-tab px-3.5 py-2 text-xs font-semibold border-b-2 transition cursor-pointer">Ξενοδοχεία (8 νύχτες)</button>
+        <button data-tab="notes" class="ref-tab px-3.5 py-2 text-xs font-semibold border-b-2 transition cursor-pointer">Σημειώσεις ελέγχου (3)</button>
+      </div>
+      <div id="refContent" class="p-4"></div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pb-2">
+      * Οι συντεταγμένες είναι προσεγγιστικές για χαρτογραφική απεικόνιση. Οι χρόνοι οδήγησης βασίζονται στο PDF του προγράμματος· οι χιλιομετρικές αποστάσεις πτήσεων υπολογίζονται σε ευθεία γραμμή (μεγαλύτερου κύκλου).
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GEOGRAPHIC PROJECTION (Web Mercator) & VERIFIED COORDINATES
+    // =========================================================================
+    const SVG_W = 960;
+    const SVG_H = 660;
+    const DEG = Math.PI / 180;
+
+    function mercY(lat) {
+      const clamped = Math.max(-80, Math.min(80, lat));
+      return Math.log(Math.tan(Math.PI / 4 + (clamped * DEG) / 2));
+    }
+
+    function invMercY(y) {
+      return (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / DEG;
+    }
+
+    // View presets defined by geographic bounds [minLon, maxLon, minLat, maxLat]
+    const VIEWS = [
+      {
+        id: 'kenya',
+        label: 'Κένυα',
+        title: 'Κένυα – Συνολικός χάρτης διαδρομής',
+        bounds: { minLon: 33.1, maxLon: 42.3, minLat: -5.1, maxLat: 5.4 },
+        graticuleStep: 2
+      },
+      {
+        id: 'intl',
+        label: 'Διεθνείς Πτήσεις',
+        title: 'Διεθνείς πτήσεις: Αθήνα ↔ Κάιρο ↔ Ναϊρόμπι (EgyptAir)',
+        bounds: { minLon: 17.0, maxLon: 48.0, minLat: -6.0, maxLat: 42.0 },
+        graticuleStep: 10
+      },
+      {
+        id: 'rift',
+        label: 'Μασάι Μάρα & Λίμνες',
+        title: 'Οδικό κύκλωμα: Ναϊρόμπι, Μασάι Μάρα, Ναϊβάσα & Νακούρου',
+        bounds: { minLon: 34.72, maxLon: 37.12, minLat: -1.86, maxLat: -0.18 },
+        graticuleStep: 0.5
+      },
+      {
+        id: 'nairobi',
+        label: 'Ναϊρόμπι (2η μέρα)',
+        title: 'Ξενάγηση Ναϊρόμπι: Westlands, Κέντρο, Giraffe Centre & Carnivore',
+        bounds: { minLon: 36.715, maxLon: 36.955, minLat: -1.41, maxLat: -1.245 },
+        graticuleStep: 0.05
+      },
+      {
+        id: 'coast',
+        label: 'Watamu & Μαλίντι',
+        title: 'Ακτή Ινδικού Ωκεανού: Αεροδρόμιο Μαλίντι & Temple Point Resort',
+        bounds: { minLon: 39.88, maxLon: 40.21, minLat: -3.45, maxLat: -3.17 },
+        graticuleStep: 0.1
+      }
+    ];
+
+    // Geographic polygons [lon, lat]
+    const KENYA_BORDER = [
+      [41.58, -1.67], [41.20, -2.05], [40.90, -2.27], [40.68, -2.52],
+      [40.25, -2.72], [40.18, -3.05], [40.13, -3.22], [40.02, -3.36],
+      [39.85, -3.63], [39.74, -3.96], [39.66, -4.06], [39.58, -4.30],
+      [39.38, -4.50], [39.22, -4.66],
+      // Tanzania border
+      [38.55, -4.35], [37.70, -3.55], [37.68, -3.40], [37.73, -3.12],
+      [37.51, -2.93], [36.78, -2.55], [35.95, -2.05], [35.15, -1.58],
+      [34.80, -1.40], [34.08, -1.05],
+      // Lake Victoria & Uganda border
+      [34.02, -0.55], [33.95, 0.08], [34.10, 0.46], [34.30, 0.75],
+      [34.56, 1.14], [34.85, 1.45], [34.97, 1.95], [34.90, 2.50],
+      [34.50, 3.30], [34.00, 4.22], [34.45, 4.62],
+      // South Sudan (Ilemi) & Ethiopia
+      [35.32, 5.25], [35.88, 4.60], [36.15, 4.45], [36.85, 4.45],
+      [37.60, 4.15], [38.10, 3.70], [39.05, 3.52], [40.00, 3.85],
+      [41.00, 3.95], [41.88, 3.98],
+      // Somalia border
+      [41.80, 3.30], [40.93, 2.80], [40.99, 2.15], [41.00, 0.35],
+      [41.00, -0.85], [41.58, -1.67]
+    ];
+
+    const LAKE_VICTORIA = [
+      [34.08, -1.05], [34.42, -0.58], [34.74, -0.12], [34.25, -0.07],
+      [33.98, 0.14], [33.25, 0.42], [32.55, 0.22], [31.92, -0.45],
+      [31.78, -1.20], [31.95, -2.35], [32.90, -2.52], [33.70, -2.15],
+      [33.90, -1.60]
+    ];
+
+    const LAKE_TURKANA = [
+      [35.92, 4.55], [36.12, 4.45], [36.20, 3.95], [36.24, 3.45],
+      [36.45, 3.00], [36.66, 2.45], [36.50, 2.41], [36.24, 2.82],
+      [36.02, 3.20], [35.90, 3.70], [35.85, 4.15]
+    ];
+
+    const LAKE_NAIVASHA = [
+      [36.31, -0.715], [36.365, -0.708], [36.405, -0.735], [36.418, -0.785],
+      [36.385, -0.822], [36.332, -0.828], [36.292, -0.795], [36.288, -0.748]
+    ];
+    const LAKE_OLOIDEN = [
+      [36.262, -0.812], [36.286, -0.808], [36.290, -0.835], [36.272, -0.848],
+      [36.256, -0.836]
+    ];
+    const LAKE_ELEMENTAITA = [
+      [36.235, -0.425], [36.268, -0.432], [36.275, -0.470], [36.246, -0.488],
+      [36.224, -0.462]
+    ];
+    const LAKE_NAKURU = [
+      [36.068, -0.312], [36.105, -0.320], [36.118, -0.375], [36.096, -0.415],
+      [36.058, -0.402], [36.048, -0.348]
+    ];
+    const LAKE_NAKURU_PARK = [
+      [36.025, -0.290], [36.125, -0.290], [36.148, -0.350], [36.135, -0.438],
+      [36.050, -0.448], [36.012, -0.370]
+    ];
+    const LAKE_MAGADI = [
+      [36.27, -1.78], [36.31, -1.80], [36.30, -1.96], [36.26, -1.99], [36.25, -1.86]
+    ];
+
+    const MASAI_MARA_POLY = [
+      [34.80, -1.40], [34.96, -1.24], [35.24, -1.25], [35.42, -1.39],
+      [35.44, -1.56], [35.38, -1.62], [35.15, -1.58]
+    ];
+
+    const MARA_RIVER = [
+      [35.22, -1.06], [35.19, -1.20], [35.17, -1.30], [35.19, -1.40],
+      [35.09, -1.47], [35.02, -1.53], [34.93, -1.62]
+    ];
+
+    const NAIROBI_NAT_PARK = [
+      [36.785, -1.335], [36.842, -1.335], [36.892, -1.350], [36.905, -1.395],
+      [36.855, -1.418], [36.780, -1.408], [36.758, -1.375]
+    ];
+
+    const COAST_MIDA_DETAIL_LAND = [
+      [39.80, -3.10], [40.18, -3.10],
+      [40.142, -3.175], [40.125, -3.210], [40.126, -3.238], // Malindi Bay
+      [40.098, -3.268], [40.072, -3.298], [40.044, -3.326], // Silversands / Casuarina
+      [40.029, -3.346], [40.015, -3.368], [39.992, -3.390], // Watamu headland
+      // Mida Creek inlet
+      [39.978, -3.376], [39.968, -3.342], [39.956, -3.330], [39.948, -3.350],
+      [39.955, -3.378], [39.968, -3.398],
+      // South toward Kilifi
+      [39.945, -3.430], [39.908, -3.475], [39.865, -3.520],
+      [39.80, -3.520]
+    ];
+    const WATAMU_MARINE_PARK = [
+      [40.036, -3.346], [40.062, -3.362], [40.028, -3.418], [39.972, -3.414],
+      [39.992, -3.392], [40.017, -3.368]
+    ];
+
+    // Neighboring landmass for Kenya view (East Africa coast & interior mask)
+    const EAST_AFRICA_LAND = [
+      [30.0, 7.5], [44.5, 7.5], [44.5, 1.5], [43.5, 0.5],
+      [42.5, -0.4], [41.58, -1.67], [41.20, -2.05], [40.90, -2.27],
+      [40.68, -2.52], [40.25, -2.72], [40.18, -3.05], [40.13, -3.22],
+      [40.02, -3.36], [39.85, -3.63], [39.74, -3.96], [39.66, -4.06],
+      [39.58, -4.30], [39.38, -4.50], [39.22, -4.66], [39.10, -5.07],
+      [38.90, -6.10], [39.28, -6.82], [30.0, -6.82]
+    ];
+
+    // Neighbor borders inside Kenya view
+    const NEIGHBOR_BORDERS = [
+      [[34.00, 4.22], [33.0, 4.20], [30.5, 3.7]], // Uganda–S. Sudan
+      [[34.00, 4.22], [34.45, 4.62], [35.32, 5.25], [33.5, 6.6]], // S. Sudan edge
+      [[39.05, 3.52], [41.88, 3.98], [43.8, 4.9]], // Ethiopia–Somalia
+      [[34.08, -1.05], [30.5, -1.05]] // Tanzania–Uganda
+    ];
+
+    // International Map (Eastern Mediterranean + East Africa)
+    const INTL_POLYS = {
+      europe_east: [
+        [15.0, 45.0], [30.0, 45.0], [29.0, 41.2], [26.4, 41.6], [26.2, 40.8],
+        [25.6, 40.9], [24.4, 40.9], [23.9, 40.0], [22.9, 40.6], [22.6, 40.0],
+        [22.9, 39.4], [23.0, 38.9], [23.6, 38.4], [24.1, 38.1], [24.0, 37.65],
+        [23.8, 38.0], [23.2, 37.9], [23.4, 37.4], [22.8, 37.3], [22.9, 36.6],
+        [22.4, 36.4], [21.8, 37.0], [21.6, 37.8], [21.3, 38.2], [21.1, 38.4],
+        [20.7, 38.9], [20.3, 39.2], [20.0, 39.7], [19.4, 40.4], [19.4, 42.0],
+        [16.0, 43.5], [15.0, 44.5]
+      ],
+      crete: [[23.5, 35.6], [24.0, 35.5], [25.1, 35.35], [26.3, 35.25], [26.2, 35.0], [25.0, 34.92], [24.0, 35.2], [23.5, 35.3]],
+      cyprus: [[32.3, 34.9], [32.9, 35.15], [34.6, 35.7], [33.9, 35.0], [33.0, 34.6], [32.4, 34.7]],
+      turkey_levant: [
+        [26.2, 39.5], [26.8, 40.4], [29.0, 41.2], [35.0, 42.0], [45.0, 42.0],
+        [49.5, 40.0], [49.5, 29.0], [48.0, 29.5], [44.0, 29.5], [38.0, 31.0],
+        [34.9, 29.5], [34.2, 31.3], [35.0, 33.0], [35.9, 34.8], [36.0, 36.8],
+        [34.6, 36.8], [32.8, 36.1], [30.5, 36.7], [29.1, 36.6], [27.4, 37.0],
+        [26.2, 38.4]
+      ],
+      arabia: [
+        [34.9, 29.5], [35.0, 28.0], [37.2, 25.0], [39.1, 21.5], [41.0, 19.0],
+        [42.8, 15.5], [43.4, 12.6], [45.0, 12.8], [48.0, 14.0], [50.0, 15.0],
+        [52.0, 16.5], [52.0, 31.0], [48.0, 30.0], [44.0, 29.5], [38.0, 31.0], [34.9, 29.5]
+      ],
+      africa: [
+        [15.0, 32.8], [18.0, 30.5], [20.1, 32.1], [22.0, 32.9], [25.1, 31.6],
+        [27.2, 31.4], [29.9, 31.2], [30.4, 31.5], [31.8, 31.5], [32.5, 31.3],
+        [33.8, 31.1], [34.2, 31.3], [34.9, 29.5], [34.25, 27.8], [33.6, 28.2],
+        [32.55, 29.95], [33.0, 28.8], [33.85, 27.2], [34.9, 25.0], [35.6, 23.9],
+        [36.8, 22.0], [37.3, 19.6], [38.5, 18.0], [39.5, 15.6], [41.7, 13.5],
+        [43.2, 12.5], [43.3, 11.5], [44.0, 10.5], [47.0, 11.1], [49.2, 11.3],
+        [51.3, 11.9], [51.1, 10.4], [49.8, 8.0], [48.0, 5.0], [45.3, 2.0],
+        [43.5, 0.5], [42.5, -0.4], [41.58, -1.67], [40.90, -2.27], [40.13, -3.22],
+        [39.66, -4.06], [39.22, -4.66], [39.28, -6.82], [39.6, -8.5],
+        [15.0, -8.5]
+      ],
+      egypt_border: [
+        [25.1, 31.6], [25.0, 22.0], [36.8, 22.0]
+      ],
+      nile: [
+        [31.2, 31.5], [31.25, 30.05], [31.1, 29.0], [30.8, 27.5], [32.7, 26.1],
+        [32.6, 25.7], [32.9, 24.0], [31.8, 22.0], [32.5, 19.5], [32.55, 15.6],
+        [32.0, 12.0], [31.6, 9.5], [31.6, 4.8], [32.5, 0.4]
+      ],
+      blue_nile: [
+        [32.55, 15.6], [34.2, 13.8], [35.5, 11.2], [37.3, 11.6]
+      ],
+      sudan_border: [[25.0, 22.0], [23.8, 15.7], [24.0, 10.0], [34.0, 4.22]],
+      ethiopia_border: [[36.8, 15.0], [38.0, 14.5], [42.0, 12.5], [43.0, 9.0], [47.8, 8.0], [41.88, 3.98]]
+    };
+
+    // Schematic Nairobi main road corridors for Day 2 view
+    const NAIROBI_ROADS = [
+      // Mombasa Rd / A104 -> Uhuru Hwy -> Waiyaki Way
+      [[36.94, -1.355], [36.912, -1.334], [36.858, -1.318], [36.826, -1.300], [36.817, -1.284], [36.807, -1.268], [36.765, -1.254], [36.72, -1.245]],
+      // Lang'ata Rd -> Ngong/Magadi
+      [[36.822, -1.302], [36.814, -1.316], [36.800, -1.329], [36.782, -1.338], [36.748, -1.350], [36.738, -1.376], [36.725, -1.395]]
+    ];
+
+    // Schematic Malindi–Watamu road (C115 / B8)
+    const COAST_ROAD = [
+      [40.130, -3.175], [40.118, -3.220], [40.102, -3.229], [40.072, -3.262],
+      [40.032, -3.298], [40.008, -3.320], [40.015, -3.338], [40.027, -3.343]
+    ];
+
+    // =========================================================================
+    // 2. POINTS OF INTEREST & ITINERARY DATA
+    // =========================================================================
+    const POINTS = {
+      ATH: { id: 'ATH', name: 'Αθήνα (ATH)', sub: 'Διεθνές Αεροδρόμιο Ελ. Βενιζέλος', lon: 23.9472, lat: 37.9364, type: 'airport', views: ['intl'] },
+      CAI: { id: 'CAI', name: 'Κάιρο (CAI)', sub: 'Ενδιάμεσος σταθμός · EgyptAir', lon: 31.4056, lat: 30.1219, type: 'airport', views: ['intl'] },
+      NBO: { id: 'NBO', name: 'Ναϊρόμπι (JKIA / NBO)', sub: 'Διεθνές Αεροδρόμιο Jomo Kenyatta', lon: 36.9258, lat: -1.3186, type: 'airport', views: ['intl', 'kenya', 'rift', 'nairobi'] },
+      WIL: { id: 'WIL', name: 'Wilson Airport (WIL)', sub: 'Πιθανό αεροδρόμιο εσωτ. πτήσεων*', lon: 36.8150, lat: -1.3200, type: 'airport_small', views: ['nairobi'] },
+      PrideInn: { id: 'PrideInn', name: 'PrideInn Westlands', sub: 'Ξενοδοχείο · 2 νύχτες (Ναϊρόμπι)', lon: 36.8069, lat: -1.2681, type: 'hotel', hotelId: 'nairobi', nights: 2, views: ['nairobi', 'kenya', 'rift'] },
+      KICC: { id: 'KICC', name: 'Κέντρο · KICC & Κυβ. κτίρια', sub: 'Συνεδριακό Κέντρο Kenyatta (1963)', lon: 36.8231, lat: -1.2886, type: 'poi', order: 'B', views: ['nairobi'] },
+      CityMarket: { id: 'CityMarket', name: 'City Market', sub: 'Μεγάλη αγορά (φρούτα, ξυλόγλυπτα, μπατίκ)', lon: 36.8195, lat: -1.2836, type: 'poi', order: 'A', views: ['nairobi'] },
+      Railway: { id: 'Railway', name: 'Σιδηροδρομικός Σταθμός', sub: 'Ιστορικός σταθμός Ναϊρόμπι', lon: 36.8286, lat: -1.2917, type: 'poi', order: 'C', views: ['nairobi'] },
+      Giraffe: { id: 'Giraffe', name: 'Giraffe Centre', sub: 'Προάστιο Lang’ata · Καμηλοπαρδάλεις Rothschild', lon: 36.7446, lat: -1.3765, type: 'poi', order: 'D', views: ['nairobi'] },
+      Carnivore: { id: 'Carnivore', name: 'Εστιατόριο Carnivore', sub: 'Βραδινό δείπνο (2η μέρα)', lon: 36.8005, lat: -1.3290, type: 'poi', order: 'E', views: ['nairobi'] },
+      MaiMahiu: { id: 'MaiMahiu', name: 'Mai Mahiu', sub: 'Στάση/διακλάδωση Great Rift Valley', lon: 36.5854, lat: -0.9886, type: 'city_small', views: ['rift'] },
+      Narok: { id: 'Narok', name: 'Narok', sub: 'Πόλη-πύλη προς Μασάι Μάρα', lon: 35.8601, lat: -1.0783, type: 'city_small', views: ['rift', 'kenya'] },
+      JamboMara: { id: 'JamboMara', name: 'Jambo Mara Safari Lodge', sub: 'Ξενοδοχείο · 2 νύχτες (Ololaimutiek, Μασάι Μάρα)', lon: 35.3841, lat: -1.5947, type: 'hotel', hotelId: 'mara', nights: 2, views: ['kenya', 'rift'] },
+      MaraRiver: { id: 'MaraRiver', name: 'Ποταμός Μάρα (Σαφάρι)', sub: 'Ιπποπόταμοι, κροκόδειλοι & κοπάδια γκνου', lon: 35.1876, lat: -1.3982, type: 'poi', views: ['rift', 'kenya'] },
+      MaasaiVillage: { id: 'MaasaiVillage', name: 'Χωριό Μασάι (δώρο)', sub: 'Ενδεικτική τοποθεσία κοντά στο lodge', lon: 35.352, lat: -1.535, type: 'poi_small', views: ['rift'] },
+      Kongoni: { id: 'Kongoni', name: 'Naivasha Kongoni Lodge', sub: 'Ξενοδοχείο · 2 νύχτες (Λίμνη Ναϊβάσα / Oloiden)', lon: 36.2600, lat: -0.8150, type: 'hotel', hotelId: 'naivasha', nights: 2, views: ['kenya', 'rift'] },
+      NaivashaLake: { id: 'NaivashaLake', name: 'Λίμνη Ναϊβάσα', sub: 'Βαρκάδα · ιπποπόταμοι & πτηνά (~1.750 μ. υψόμ.)', lon: 36.3506, lat: -0.7685, type: 'poi', views: ['rift'] },
+      Gilgil: { id: 'Gilgil', name: 'Gilgil', sub: 'Διέλευση προς Νακούρου', lon: 36.3220, lat: -0.4950, type: 'city_small', views: ['rift'] },
+      Nakuru: { id: 'Nakuru', name: 'Λίμνη Νακούρου', sub: 'Εθνικό Πάρκο · ροζ φλαμίνγκο & 400+ είδη πτηνών', lon: 36.0885, lat: -0.3609, type: 'poi', views: ['kenya', 'rift'] },
+      MYD: { id: 'MYD', name: 'Αεροδρόμιο Μαλίντι (MYD)', sub: 'Εσωτερικές πτήσεις Ναϊρόμπι ↔ Μαλίντι', lon: 40.1017, lat: -3.2293, type: 'airport', views: ['kenya', 'coast'] },
+      MalindiTown: { id: 'MalindiTown', name: 'Μαλίντι', sub: 'Παλιά πόλη & κόλπος Ινδικού', lon: 40.1169, lat: -3.2192, type: 'city_small', views: ['coast'] },
+      TemplePoint: { id: 'TemplePoint', name: 'Temple Point Resort', sub: 'Ξενοδοχείο · 2 νύχτες (Watamu / Mida Creek)', lon: 40.0274, lat: -3.3426, type: 'hotel', hotelId: 'watamu', nights: 2, views: ['kenya', 'coast'] },
+      MarinePark: { id: 'MarinePark', name: 'Watamu Marine Park', sub: 'Κοραλλιογενής ύφαλος · snorkeling & καταδύσεις', lon: 40.0164, lat: -3.3678, type: 'poi', views: ['coast'] },
+      // Reference landmarks (geographic context)
+      Mombasa: { id: 'Mombasa', name: 'Μομπάσα', sub: 'Αναφορά (λιμάνι)', lon: 39.6636, lat: -4.0547, type: 'ref', views: ['kenya'] },
+      Kisumu: { id: 'Kisumu', name: 'Κισούμου', sub: 'Αναφορά (Λ. Βικτόρια)', lon: 34.7617, lat: -0.1022, type: 'ref', views: ['kenya'] },
+      Lamu: { id: 'Lamu', name: 'Λάμου', sub: 'Αναφορά', lon: 40.902, lat: -2.271, type: 'ref', views: ['kenya'] },
+      MtKenya: { id: 'MtKenya', name: 'Όρος Κένυα (5.199 μ.)', sub: 'Αναφορά', lon: 37.3075, lat: -0.1508, type: 'peak', views: ['kenya'] },
+      Kilimanjaro: { id: 'Kilimanjaro', name: 'Κιλιμάντζαρο (5.895 μ.)', sub: 'Τανζανία (αναφορά)', lon: 37.3556, lat: -3.0674, type: 'peak', views: ['kenya'] }
+    };
+
+    const HOTELS = [
+      {
+        id: 'nairobi',
+        city: 'Ναϊρόμπι',
+        name: 'PrideInn Westlands',
+        category: '4* superior · ημιδιατροφή',
+        nights: '2 νύχτες (04 & 05/07 πρ.)*',
+        url: 'https://www.prideinnhotels.com/hotels-in-nairobi/prideinn-westlands/',
+        pointId: 'PrideInn',
+        view: 'nairobi',
+        day: 2
+      },
+      {
+        id: 'mara',
+        city: 'Εθνικό Πάρκο Μασάι Μάρα',
+        name: 'Jambo Mara Safari Lodge',
+        category: '4* tented camp / lodge · πλήρης διατροφή',
+        nights: '2 νύχτες (05–07/07)',
+        url: 'http://www.jambomara.com/',
+        pointId: 'JamboMara',
+        view: 'rift',
+        day: 3
+      },
+      {
+        id: 'naivasha',
+        city: 'Λίμνη Ναϊβάσα',
+        name: 'Naivasha Kongoni Lodge',
+        category: '4* superior lodge · πλήρης διατροφή',
+        nights: '2 νύχτες (07–09/07)',
+        url: 'https://naivashakongonilodge.com/',
+        pointId: 'Kongoni',
+        view: 'rift',
+        day: 5
+      },
+      {
+        id: 'watamu',
+        city: 'Watamu (ακτή Μαλίντι)',
+        name: 'Temple Point Resort',
+        category: '5* παραλιακό · πλήρης διατροφή',
+        nights: '2 νύχτες (09–11/07)',
+        url: 'https://www.templepoint.com/',
+        pointId: 'TemplePoint',
+        view: 'coast',
+        day: 7
+      }
+    ];
+
+    const FLIGHTS = [
+      { code: 'MS 748', date: '03/07/27', from: 'ATH (Αθήνα)', to: 'CAI (Κάιρο)', dep: '13:10', arr: '15:05', km: '1.107 χλμ', dir: 'out' },
+      { code: 'MS 849', date: '03/07/27', from: 'CAI (Κάιρο)', to: 'NBO (Ναϊρόμπι)', dep: '20:55', arr: '01:55 (04/07)', km: '3.545 χλμ', dir: 'out' },
+      { code: 'Εσωτερική', date: '09/07/27', from: 'Ναϊρόμπι', to: 'MYD (Μαλίντι)', dep: 'Μεσημέρι', arr: '—', km: '~412–422 χλμ', dir: 'dom' },
+      { code: 'Εσωτερική', date: '11/07/27', from: 'MYD (Μαλίντι)', to: 'Ναϊρόμπι', dep: 'Απόγευμα', arr: 'Βράδυ', km: '~412–422 χλμ', dir: 'dom' },
+      { code: 'MS 850', date: '12/07/27', from: 'NBO (Ναϊρόμπι)', to: 'CAI (Κάιρο)', dep: '05:55', arr: '11:05', km: '3.545 χλμ', dir: 'ret' },
+      { code: 'MS 749', date: '12/07/27', from: 'CAI (Κάιρο)', to: 'ATH (Αθήνα)', dep: '16:35', arr: '18:35', km: '1.107 χλμ', dir: 'ret' }
+    ];
+
+    // Route legs
+    const LEGS = [
+      { id: 'd1_ath_cai', day: 1, mode: 'intl', from: [23.9472, 37.9364], to: [31.4056, 30.1219], bend: 0.14, label: 'MS 748 · ATH → CAI (13:10–15:05)', views: ['intl'] },
+      { id: 'd1_cai_nbo', day: 1, mode: 'intl', from: [31.4056, 30.1219], to: [36.9258, -1.3186], bend: 0.12, label: 'MS 849 · CAI → NBO (20:55–01:55+1)', views: ['intl'] },
+      { id: 'd2_city', day: 2, mode: 'road', coords: [[36.9258, -1.3186], [36.858, -1.318], [36.826, -1.300], [36.8069, -1.2681], [36.8195, -1.2836], [36.8231, -1.2886], [36.8286, -1.2917], [36.7446, -1.3765], [36.8005, -1.3290], [36.8069, -1.2681]], label: 'Ξενάγηση Ναϊρόμπι', views: ['nairobi'] },
+      { id: 'd3_road', day: 3, mode: 'road', coords: [[36.8069, -1.2681], [36.68, -1.16], [36.5854, -0.9886], [36.335, -1.055], [36.08, -1.075], [35.8601, -1.0783], [35.65, -1.28], [35.46, -1.46], [35.3841, -1.5947]], label: 'Ναϊρόμπι → Μασάι Μάρα (~6 ώρες)', views: ['kenya', 'rift'] },
+      { id: 'd4_safari', day: 4, mode: 'safari', coords: [[35.3841, -1.5947], [35.30, -1.50], [35.1876, -1.3982], [35.07, -1.48], [35.22, -1.55], [35.3841, -1.5947]], label: 'Ολοήμερο σαφάρι · Ποταμός Μάρα', views: ['kenya', 'rift'] },
+      { id: 'd5_road', day: 5, mode: 'road', coords: [[35.3841, -1.5947], [35.46, -1.46], [35.65, -1.28], [35.8601, -1.0783], [36.08, -1.075], [36.335, -1.055], [36.54, -0.96], [36.44, -0.89], [36.33, -0.85], [36.2600, -0.8150]], label: 'Μασάι Μάρα → Λ. Ναϊβάσα (~5 ώρες)', views: ['kenya', 'rift'] },
+      { id: 'd6_nakuru', day: 6, mode: 'excursion', coords: [[36.2600, -0.8150], [36.39, -0.78], [36.43, -0.66], [36.3220, -0.4950], [36.22, -0.39], [36.0885, -0.3609]], label: 'Λ. Ναϊβάσα ↔ Λ. Νακούρου (~2 ώρες)', views: ['kenya', 'rift'] },
+      { id: 'd7_road_nbo', day: 7, mode: 'road', coords: [[36.2600, -0.8150], [36.42, -0.82], [36.5854, -0.9886], [36.70, -1.17], [36.82, -1.28], [36.9258, -1.3186]], label: 'Λ. Ναϊβάσα → Ναϊρόμπι (~2½ ώρες)', views: ['kenya', 'rift'] },
+      { id: 'd7_flight_myd', day: 7, mode: 'dom', from: [36.9258, -1.3186], to: [40.1017, -3.2293], bend: -0.14, label: 'Πτήση Ναϊρόμπι → Μαλίντι (~412 χλμ)', views: ['kenya'] },
+      { id: 'd7_transfer_watamu', day: 7, mode: 'road', coords: COAST_ROAD.slice(2), label: 'Μαλίντι → Watamu (~20–24 χλμ)', views: ['coast'] },
+      { id: 'd8_watamu', day: 8, mode: 'safari', coords: [[40.0274, -3.3426], [40.0164, -3.3678], [39.985, -3.395], [40.0274, -3.3426]], label: 'Χαλάρωση στο Watamu · Marine Park', views: ['coast'] },
+      { id: 'd9_transfer_myd', day: 9, mode: 'road', coords: COAST_ROAD.slice(2).reverse(), label: 'Watamu → Μαλίντι (μεταφορά)', views: ['coast'] },
+      { id: 'd9_flight_nbo', day: 9, mode: 'dom', from: [40.1017, -3.2293], to: [36.9258, -1.3186], bend: -0.22, label: 'Πτήση Μαλίντι → Ναϊρόμπι (~412 χλμ)', views: ['kenya'] },
+      { id: 'd10_nbo_cai', day: 10, mode: 'intl', from: [36.9258, -1.3186], to: [31.4056, 30.1219], bend: 0.22, label: 'MS 850 · NBO → CAI (05:55–11:05)', views: ['intl'] },
+      { id: 'd10_cai_ath', day: 10, mode: 'intl', from: [31.4056, 30.1219], to: [23.9472, 37.9364], bend: 0.24, label: 'MS 749 · CAI → ATH (16:35–18:35)', views: ['intl'] }
+    ];
+
+    const DAYS = [
+      {
+        day: 1, date: '03/07/27', short: 'Αθήνα→NBO',
+        title: 'Αθήνα – πτήση για Ναϊρόμπι (μέσω Καΐρου)',
+        transport: 'Διεθνής πτήση EgyptAir (MS 748 & MS 849)',
+        duration: 'ATH 13:10 → CAI 15:05 | CAI 20:55 → NBO 01:55 (+1)',
+        distance: '~4.652 χλμ αεροπορικώς',
+        hotelId: null,
+        nightNote: 'Πτήση προς Ναϊρόμπι (άφιξη 01:55 στις 04/07)',
+        view: 'intl',
+        focusPoints: ['ATH', 'CAI', 'NBO'],
+        highlights: [
+          'Αναχώρηση από Ελ. Βενιζέλος (ATH) με MS 748 στις 13:10.',
+          'Ενδιάμεσος σταθμός στο Κάιρο (CAI) — άφιξη 15:05, αναχώρηση 20:55 με MS 849.',
+          'Νυχτερινή πτήση προς Ναϊρόμπι (άφιξη 01:55 ξημερώματα 04/07).'
+        ]
+      },
+      {
+        day: 2, date: '04/07/27', short: 'Ναϊρόμπι',
+        title: 'Άφιξη Ναϊρόμπι, ξενάγηση πόλης, Giraffe Centre & Carnivore',
+        transport: 'Οδική μεταφορά & ξενάγηση πόλης',
+        duration: 'Ολοήμερη ξενάγηση',
+        distance: '~35–40 χλμ εντός πόλης',
+        hotelId: 'nairobi',
+        nightNote: '2 νύχτες συνολικά στο PrideInn Westlands (ξημερώματα 04/07 & βράδυ 04/07)',
+        view: 'nairobi',
+        focusPoints: ['NBO', 'PrideInn', 'CityMarket', 'KICC', 'Railway', 'Giraffe', 'Carnivore'],
+        highlights: [
+          'Άφιξη στο Ναϊρόμπι, άμεση παραλαβή δωματίων & ξεκούραση.',
+          'Κέντρο πόλης: κυβερνητικά κτίρια (1963), KICC, Σιδηροδρομικός Σταθμός & City Market.',
+          'Giraffe Centre (Lang’ata): τάισμα σπάνιων καμηλοπαρδάλεων Rothschild.',
+          'Βραδινό δείπνο στο διάσημο εστιατόριο Carnivore.'
+        ]
+      },
+      {
+        day: 3, date: '05/07/27', short: 'Μασάι Μάρα',
+        title: 'Ναϊρόμπι → Εθνικό Πάρκο Μασάι Μάρα',
+        transport: 'Οδικώς (4x4 / safari vehicle)',
+        duration: '~6 ώρες οδικώς με στάσεις',
+        distance: '~250 χλμ (μέσω Mai Mahiu & Narok)',
+        hotelId: 'mara',
+        nightNote: '1η νύχτα στο Jambo Mara Safari Lodge',
+        view: 'rift',
+        focusPoints: ['PrideInn', 'MaiMahiu', 'Narok', 'JamboMara'],
+        highlights: [
+          'Αναχώρηση από Ναϊρόμπι διασχίζοντας το Great Rift Valley (Mai Mahiu) και το Narok.',
+          'Άφιξη στο εμβληματικό Μασάι Μάρα (βόρεια προέκταση του Σερενγκέτι).',
+          'Πρώτο απογευματινό σαφάρι: λιοντάρια, ελέφαντες, καμηλοπαρδάλεις, ζέβρες & γκνου.'
+        ]
+      },
+      {
+        day: 4, date: '06/07/27', short: 'Σαφάρι Μάρα',
+        title: 'Ολοήμερο σαφάρι στο Εθνικό Πάρκο Μασάι Μάρα',
+        transport: 'Σαφάρι με ειδικό όχημα (packed lunch)',
+        duration: 'Ολοήμερη εξόρμηση',
+        distance: 'Εντός πάρκου & Ποταμού Μάρα',
+        hotelId: 'mara',
+        nightNote: '2η νύχτα στο Jambo Mara Safari Lodge',
+        view: 'rift',
+        focusPoints: ['JamboMara', 'MaraRiver', 'MaasaiVillage'],
+        highlights: [
+          'Πρωινό και έξοδος στη σαβάνα κατά μήκος του ποταμού Μάρα (ιπποπόταμοι & κροκόδειλοι).',
+          'Γεύμα packed lunch και απογευματινό σαφάρι στο ηλιοβασίλεμα (γκνου, βουβάλια, Big 5).',
+          'Στα «Περιλαμβάνονται» αναφέρεται δώρο επίσκεψη σε χωριό της φυλής Μασάι.'
+        ]
+      },
+      {
+        day: 5, date: '07/07/27', short: 'Λ. Ναϊβάσα',
+        title: 'Μασάι Μάρα → Λίμνη Ναϊβάσα',
+        transport: 'Οδικώς & βαρκάδα στη λίμνη',
+        duration: '~5 ώρες οδικώς με στάσεις',
+        distance: '~230 χλμ (μέσω Narok & Mai Mahiu)',
+        hotelId: 'naivasha',
+        nightNote: '1η νύχτα στο Naivasha Kongoni Lodge',
+        view: 'rift',
+        focusPoints: ['JamboMara', 'Narok', 'Kongoni', 'NaivashaLake'],
+        highlights: [
+          'Επιστροφή μέσω Narok προς την καρδιά του Rift Valley (~1.750 μ. υψόμετρο).',
+          'Τακτοποίηση στο Naivasha Kongoni Lodge (κοντά στη Λίμνη Oloiden).',
+          'Βαρκάδα στη Λίμνη Ναϊβάσα για παρατήρηση ιπποπόταμων & υδρόβιων πτηνών.'
+        ]
+      },
+      {
+        day: 6, date: '08/07/27', short: 'Λ. Νακούρου',
+        title: 'Εκδρομή στη Λίμνη Νακούρου',
+        transport: 'Οδικώς (μετ’ επιστροφής από Ναϊβάσα)',
+        duration: '~2 ώρες οδικώς (εκδρομή)',
+        distance: '~150 χλμ μετ’ επιστροφής (~75 χλμ/διαδρομή)',
+        hotelId: 'naivasha',
+        nightNote: '2η νύχτα στο Naivasha Kongoni Lodge',
+        view: 'rift',
+        focusPoints: ['Kongoni', 'Gilgil', 'Nakuru'],
+        highlights: [
+          'Πρωινή αναχώρηση βόρεια μέσω Gilgil προς το Εθνικό Πάρκο Λίμνης Νακούρου.',
+          'Σαφάρι στον βιότοπο με 400+ είδη ορνιθοπανίδας και τα διάσημα ροζ φλαμίνγκο.',
+          'Επιστροφή στο lodge στη Λίμνη Ναϊβάσα, ελεύθερο απόγευμα & δείπνο.'
+        ]
+      },
+      {
+        day: 7, date: '09/07/27', short: '→ Watamu',
+        title: 'Λ. Ναϊβάσα → Ναϊρόμπι → πτήση Μαλίντι → Watamu',
+        transport: 'Οδικώς + εσωτερική πτήση + οδική μεταφορά',
+        duration: '~2½ ώρες οδικώς + ~1 ώρα πτήση + ~30λ μεταφορά',
+        distance: '~105 χλμ + ~412 χλμ πτήση + ~22 χλμ',
+        hotelId: 'watamu',
+        nightNote: '1η νύχτα στο Temple Point Resort (Watamu)',
+        view: 'kenya',
+        focusPoints: ['Kongoni', 'NBO', 'MYD', 'TemplePoint'],
+        highlights: [
+          'Πρωινή αναχώρηση οδικώς για το αεροδρόμιο του Ναϊρόμπι.',
+          'Μεσημεριανή εσωτερική πτήση προς το Μαλίντι (MYD) στις ακτές του Ινδικού.',
+          'Οδική μεταφορά νοτιοδυτικά προς το Watamu & τακτοποίηση στο Temple Point Resort.'
+        ]
+      },
+      {
+        day: 8, date: '10/07/27', short: 'Watamu',
+        title: 'Παραλιακό θέρετρο Watamu (Ινδικός Ωκεανός)',
+        transport: 'Ημέρα χαλάρωσης (χωρίς μεγάλες μετακινήσεις)',
+        duration: 'Ελεύθερη ημέρα',
+        distance: 'Watamu · Mida Creek',
+        hotelId: 'watamu',
+        nightNote: '2η νύχτα στο Temple Point Resort',
+        view: 'coast',
+        focusPoints: ['TemplePoint', 'MarinePark'],
+        highlights: [
+          'Απόλυτη ξεκούραση στις λευκές αμμουδιές & πισίνα με θέα τον Ινδικό Ωκεανό.',
+          'Δυνατότητα snorkeling / καταδύσεων στον κοραλλιογενή ύφαλο του Watamu Marine Park.',
+          'Περίπατος στην παραλία & δείπνο στο ηλιοβασίλεμα.'
+        ]
+      },
+      {
+        day: 9, date: '11/07/27', short: 'MYD→NBO',
+        title: 'Watamu → Μαλίντι → απογευματινή πτήση για Ναϊρόμπι',
+        transport: 'Οδική μεταφορά + εσωτερική πτήση',
+        duration: 'Απογευματινή πτήση · άφιξη βράδυ',
+        distance: '~22 χλμ + ~412 χλμ πτήση',
+        hotelId: null,
+        nightNote: 'Προσοχή: πρωινή αναχώρηση 05:55 στις 12/07 (δεν αναγράφεται επιπλέον διανυκτέρευση)',
+        view: 'kenya',
+        focusPoints: ['TemplePoint', 'MYD', 'NBO'],
+        highlights: [
+          'Ελεύθερο πρωινό στο ξενοδοχείο στο Watamu.',
+          'Μεταφορά στο αεροδρόμιο του Μαλίντι (MYD).',
+          'Απογευματινή πτήση επιστροφής προς Ναϊρόμπι (βραδινή άφιξη).'
+        ]
+      },
+      {
+        day: 10, date: '12/07/27', short: '→ Αθήνα',
+        title: 'Επιστροφή Ναϊρόμπι → Κάιρο → Αθήνα',
+        transport: 'Διεθνής πτήση EgyptAir (MS 850 & MS 749)',
+        duration: 'NBO 05:55 → CAI 11:05 | CAI 16:35 → ATH 18:35',
+        distance: '~4.652 χλμ αεροπορικώς',
+        hotelId: null,
+        nightNote: 'Άφιξη στην Αθήνα το απόγευμα (18:35)',
+        view: 'intl',
+        focusPoints: ['NBO', 'CAI', 'ATH'],
+        highlights: [
+          'Πολύ πρωινή αναχώρηση από Ναϊρόμπι (NBO) στις 05:55 με MS 850.',
+          'Άφιξη στο Κάιρο (CAI) στις 11:05 και μετεπιβίβαση στην MS 749 (16:35).',
+          'Άφιξη στο Διεθνές Αεροδρόμιο Ελ. Βενιζέλος (ATH) στις 18:35.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & THEME PALETTE
+    // =========================================================================
+    const state = {
+      viewId: 'kenya',
+      selectedDay: null, // null = show all days
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      layers: {
+        roads: true,
+        domesticFlights: true,
+        intlFlights: true,
+        parks: true,
+        hotels: true,
+        cities: true
+      },
+      refTab: 'flights',
+      playing: false,
+      playTimer: null
+    };
+
+    const LAYER_META = [
+      { key: 'roads', label: 'Οδικές διαδρομές', colorKey: 'road' },
+      { key: 'domesticFlights', label: 'Εσωτ. πτήσεις', colorKey: 'dom' },
+      { key: 'intlFlights', label: 'Διεθνείς πτήσεις', colorKey: 'intl' },
+      { key: 'parks', label: 'Πάρκα & λίμνες', colorKey: 'parkStroke' },
+      { key: 'hotels', label: 'Ξενοδοχεία', colorKey: 'hotel' },
+      { key: 'cities', label: 'Πόλεις & σημεία', colorKey: 'city' }
+    ];
+
+    function getPalette() {
+      const root = document.documentElement;
+      const isLight = root.classList.contains('light') ||
+        (!root.classList.contains('dark') && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+
+      if (isLight) {
+        return {
+          isLight: true,
+          ocean: '#d4e8f0',
+          oceanGrid: 'rgba(20, 75, 100, 0.10)',
+          landNeighbor: '#ebe5d8',
+          landStroke: '#cfc6b3',
+          kenyaFill: '#f7f3ea',
+          kenyaStroke: '#7f7259',
+          lakeFill: '#8ecae6',
+          lakeStroke: '#3b82a6',
+          parkFill: 'rgba(74, 155, 96, 0.24)',
+          parkStroke: '#2e7d47',
+          marineFill: 'rgba(20, 184, 166, 0.24)',
+          marineStroke: '#0d9488',
+          river: '#4f9ec4',
+          equator: '#c2410c',
+          road: '#d97706',
+          excursion: '#db2777',
+          safari: '#16a34a',
+          dom: '#0284c7',
+          intl: '#6d28d9',
+          hotel: '#b45309',
+          city: '#374151',
+          mutedText: '#57534e',
+          text: '#1c1917',
+          halo: '#ffffff',
+          bgRoad: 'rgba(120, 113, 108, 0.25)',
+          pinStroke: '#ffffff',
+          scaleBg: 'rgba(255,255,255,0.82)'
+        };
+      }
+      return {
+        isLight: false,
+        ocean: '#122633',
+        oceanGrid: 'rgba(148, 200, 224, 0.08)',
+        landNeighbor: '#1d252b',
+        landStroke: '#323f48',
+        kenyaFill: '#28333a',
+        kenyaStroke: '#8fa3b0',
+        lakeFill: '#1e5b7a',
+        lakeStroke: '#4fa8d5',
+        parkFill: 'rgba(56, 161, 105, 0.24)',
+        parkStroke: '#68d391',
+        marineFill: 'rgba(45, 212, 191, 0.22)',
+        marineStroke: '#2dd4bf',
+        river: '#4fa8d5',
+        equator: '#fb923c',
+        road: '#f59e0b',
+        excursion: '#f472b6',
+        safari: '#4ade80',
+        dom: '#38bdf8',
+        intl: '#a78bfa',
+        hotel: '#fbbf24',
+        city: '#cbd5e1',
+        mutedText: '#94a3b8',
+        text: '#f1f5f9',
+        halo: '#0f172a',
+        bgRoad: 'rgba(148, 163, 184, 0.22)',
+        pinStroke: '#0f172a',
+        scaleBg: 'rgba(15,23,42,0.78)'
+      };
+    }
+
+    // =========================================================================
+    // 4. PROJECTION HELPERS FOR ACTIVE VIEW
+    // =========================================================================
+    function getActiveView() {
+      return VIEWS.find(v => v.id === state.viewId) || VIEWS[0];
+    }
+
+    function createProjector(view) {
+      const b = view.bounds;
+      const xMin = b.minLon, xMax = b.maxLon;
+      const yMin = mercY(b.minLat), yMax = mercY(b.maxLat);
+      const pad = 34;
+      const spanX = (xMax - xMin) * DEG;
+      const spanY = yMax - yMin;
+      const availW = SVG_W - pad * 2;
+      const availH = SVG_H - pad * 2;
+      const scale = Math.min(availW / spanX, availH / spanY);
+      const mapW = spanX * scale;
+      const mapH = spanY * scale;
+      const offX = (SVG_W - mapW) / 2;
+      const offY = (SVG_H - mapH) / 2;
+
+      return {
+        scale,
+        centerLat: (b.minLat + b.maxLat) / 2,
+        project(lon, lat) {
+          const x = offX + ((lon - xMin) * DEG) * scale;
+          const y = offY + (yMax - mercY(lat)) * scale;
+          return [x, y];
+        },
+        unproject(x, y) {
+          const lon = xMin + (x - offX) / (scale * DEG);
+          const lat = invMercY(yMax - (y - offY) / scale);
+          return [lon, lat];
+        }
+      };
+    }
+
+    function ptsToPath(coords, proj, close = false) {
+      if (!coords.length) return '';
+      const d = coords.map((c, i) => {
+        const [x, y] = proj.project(c[0], c[1]);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return close ? d + ' Z' : d;
+    }
+
+    function curvePath(from, to, bend, proj) {
+      const [x1, y1] = proj.project(from[0], from[1]);
+      const [x2, y2] = proj.project(to[0], to[1]);
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const cx = mx - dy * bend;
+      const cy = my + dx * bend;
+      return {
+        d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
+        mid: [0.25 * x1 + 0.5 * cx + 0.25 * x2, 0.25 * y1 + 0.5 * cy + 0.25 * y2],
+        start: [x1, y1],
+        end: [x2, y2]
+      };
+    }
+
+    // SVG Element helper
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== null && v !== undefined) node.setAttribute(k, v);
+      }
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    // Label placement offsets per view to avoid collisions
+    const LABEL_OFFSETS = {
+      kenya: {
+        NBO: { dx: 12, dy: -8, anchor: 'start' },
+        PrideInn: { dx: 12, dy: 14, anchor: 'start', skip: true },
+        JamboMara: { dx: -10, dy: 20, anchor: 'end' },
+        MaraRiver: { dx: -10, dy: -12, anchor: 'end', skip: true },
+        Kongoni: { dx: -14, dy: 0, anchor: 'end' },
+        Nakuru: { dx: -10, dy: -12, anchor: 'end' },
+        MYD: { dx: 12, dy: -8, anchor: 'start' },
+        TemplePoint: { dx: -12, dy: 18, anchor: 'end' },
+        Narok: { dx: 8, dy: 16, anchor: 'start', skip: true },
+        Mombasa: { dx: 10, dy: 6, anchor: 'start' },
+        Kisumu: { dx: 10, dy: -6, anchor: 'start' },
+        Lamu: { dx: 10, dy: 4, anchor: 'start' },
+        MtKenya: { dx: 10, dy: 4, anchor: 'start' },
+        Kilimanjaro: { dx: 10, dy: 6, anchor: 'start' }
+      },
+      intl: {
+        ATH: { dx: -12, dy: -10, anchor: 'end' },
+        CAI: { dx: 14, dy: -6, anchor: 'start' },
+        NBO: { dx: 14, dy: 6, anchor: 'start' }
+      },
+      rift: {
+        NBO: { dx: 10, dy: 18, anchor: 'start' },
+        PrideInn: { dx: 8, dy: -12, anchor: 'start' },
+        MaiMahiu: { dx: 10, dy: -8, anchor: 'start' },
+        Narok: { dx: 0, dy: -12, anchor: 'middle' },
+        JamboMara: { dx: 10, dy: 16, anchor: 'start' },
+        MaraRiver: { dx: -10, dy: -10, anchor: 'end' },
+        MaasaiVillage: { dx: 10, dy: -4, anchor: 'start' },
+        Kongoni: { dx: -12, dy: 12, anchor: 'end' },
+        NaivashaLake: { dx: 10, dy: -8, anchor: 'start' },
+        Gilgil: { dx: 10, dy: 4, anchor: 'start' },
+        Nakuru: { dx: -10, dy: -12, anchor: 'end' }
+      },
+      nairobi: {
+        NBO: { dx: -10, dy: -12, anchor: 'end' },
+        WIL: { dx: 0, dy: 20, anchor: 'middle' },
+        PrideInn: { dx: -12, dy: -8, anchor: 'end' },
+        CityMarket: { dx: -14, dy: -4, anchor: 'end' },
+        KICC: { dx: 14, dy: -1, anchor: 'start' },
+        Railway: { dx: 14, dy: 18, anchor: 'start' },
+        Giraffe: { dx: -12, dy: -8, anchor: 'end' },
+        Carnivore: { dx: 12, dy: 6, anchor: 'start' }
+      },
+      coast: {
+        MYD: { dx: -12, dy: 4, anchor: 'end' },
+        MalindiTown: { dx: 12, dy: -6, anchor: 'start' },
+        TemplePoint: { dx: 12, dy: -8, anchor: 'start' },
+        MarinePark: { dx: 12, dy: 14, anchor: 'start' }
+      }
+    };
+
+    // Short labels for crowded views
+    const SHORT_NAME = {
+      CityMarket: 'City Market',
+      KICC: 'KICC / Κέντρο',
+      Railway: 'Σιδ. Σταθμός',
+      Giraffe: 'Giraffe Centre',
+      Carnivore: 'Carnivore',
+      PrideInn: 'PrideInn Westlands',
+      JamboMara: 'Jambo Mara Lodge',
+      Kongoni: 'Naivasha Kongoni',
+      TemplePoint: 'Temple Point Resort',
+      MarinePark: 'Watamu Marine Park',
+      MYD: 'Μαλίντι (MYD)',
+      NBO: 'Ναϊρόμπι (JKIA)',
+      WIL: 'Wilson Airport*',
+      MtKenya: 'Όρος Κένυα',
+      Kilimanjaro: 'Κιλιμάντζαρο',
+      MaasaiVillage: 'Χωριό Μασάι (δώρο)',
+      MaraRiver: 'Ποταμός Μάρα',
+      NaivashaLake: 'Λίμνη Ναϊβάσα',
+      Nakuru: 'Λίμνη Νακούρου'
+    };
+
+    // =========================================================================
+    // 5. RENDER MAP
+    // =========================================================================
+    let activeAnimRaf = null;
+
+    function cancelRouteAnim() {
+      if (activeAnimRaf) {
+        cancelAnimationFrame(activeAnimRaf);
+        activeAnimRaf = null;
+      }
+    }
+
+    function applyCameraTransform() {
+      const g = document.getElementById('cameraGroup');
+      if (!g) return;
+      g.setAttribute('transform', `translate(${state.panX.toFixed(1)}, ${state.panY.toFixed(1)}) scale(${state.zoom.toFixed(3)})`);
+      // Compensate stroke widths subtly? Keeping SVG crisp with dynamic scale bar!
+      updateScaleBar();
+    }
+
+    function updateScaleBar() {
+      const barGroup = document.getElementById('scaleBarGroup');
+      if (!barGroup) return;
+      const view = getActiveView();
+      const proj = createProjector(view);
+      // 1 degree longitude in km at center latitude
+      const kmPerLonDeg = 111.32 * Math.cos(proj.centerLat * DEG);
+      const pxPerLonDeg = proj.scale * DEG * state.zoom;
+      const pxPerKm = pxPerLonDeg / kmPerLonDeg;
+
+      const niceKms = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+      let chosenKm = niceKms[0];
+      for (const k of niceKms) {
+        if (k * pxPerKm >= 55 && k * pxPerKm <= 165) {
+          chosenKm = k;
+          break;
+        }
+        if (k * pxPerKm < 165) chosenKm = k;
+      }
+      const barW = chosenKm * pxPerKm;
+      const bg = barGroup.querySelector('.sb-bg');
+      const line = barGroup.querySelector('.sb-line');
+      const tickR = barGroup.querySelector('.sb-tick-r');
+      const label = barGroup.querySelector('.sb-label');
+      if (bg) bg.setAttribute('width', (barW + 22).toFixed(1));
+      if (line) line.setAttribute('x2', (11 + barW).toFixed(1));
+      if (tickR) {
+        tickR.setAttribute('x1', (11 + barW).toFixed(1));
+        tickR.setAttribute('x2', (11 + barW).toFixed(1));
+      }
+      if (label) {
+        label.setAttribute('x', (11 + barW / 2).toFixed(1));
+        label.textContent = `${chosenKm} χλμ`;
+      }
+    }
+
+    function renderMap() {
+      cancelRouteAnim();
+      const svg = document.getElementById('mapSvg');
+      const pal = getPalette();
+      const view = getActiveView();
+      const proj = createProjector(view);
+
+      svg.innerHTML = '';
+
+      // Defs (markers for arrows & subtle pattern)
+      const defs = el('defs');
+      const makeArrow = (id, color) => {
+        const m = el('marker', {
+          id, viewBox: '0 0 10 10', refX: '7', refY: '5',
+          markerWidth: '6.5', markerHeight: '6.5', orient: 'auto-start-reverse'
+        });
+        m.appendChild(el('path', { d: 'M1,1.5 L8.5,5 L1,8.5 L3,5 Z', fill: color }));
+        return m;
+      };
+      defs.appendChild(makeArrow('arr-road', pal.road));
+      defs.appendChild(makeArrow('arr-excursion', pal.excursion));
+      defs.appendChild(makeArrow('arr-safari', pal.safari));
+      defs.appendChild(makeArrow('arr-dom', pal.dom));
+      defs.appendChild(makeArrow('arr-intl', pal.intl));
+      defs.appendChild(makeArrow('arr-dim', pal.mutedText));
+      svg.appendChild(defs);
+
+      // Ocean / background
+      svg.appendChild(el('rect', { x: 0, y: 0, width: SVG_W, height: SVG_H, fill: pal.ocean }));
+
+      // Camera Group (pan & zoom)
+      const cam = el('g', { id: 'cameraGroup' });
+      svg.appendChild(cam);
+
+      // --- 1. Base geography per view ---
+      if (view.id === 'intl') {
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.europe_east, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 1 }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.crete, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 0.9 }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.cyprus, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 0.9 }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.turkey_levant, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 1 }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.arabia, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 1 }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.africa, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 1.1 }));
+        // Subtle borders & Nile
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.egypt_border, proj), fill: 'none', stroke: pal.landStroke, 'stroke-width': 1, 'stroke-dasharray': '4 3' }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.sudan_border, proj), fill: 'none', stroke: pal.landStroke, 'stroke-width': 0.9, 'stroke-dasharray': '4 3' }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.ethiopia_border, proj), fill: 'none', stroke: pal.landStroke, 'stroke-width': 0.9, 'stroke-dasharray': '4 3' }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.nile, proj), fill: 'none', stroke: pal.river, 'stroke-width': 1.5, opacity: 0.7 }));
+        cam.appendChild(el('path', { d: ptsToPath(INTL_POLYS.blue_nile, proj), fill: 'none', stroke: pal.river, 'stroke-width': 1.1, opacity: 0.65 }));
+        // Highlight Kenya
+        cam.appendChild(el('path', { d: ptsToPath(KENYA_BORDER, proj, true), fill: pal.kenyaFill, stroke: pal.kenyaStroke, 'stroke-width': 1.6 }));
+        cam.appendChild(el('path', { d: ptsToPath(LAKE_VICTORIA, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 0.9 }));
+        cam.appendChild(el('path', { d: ptsToPath(LAKE_TURKANA, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 0.7 }));
+      } else if (view.id === 'coast') {
+        cam.appendChild(el('path', { d: ptsToPath(COAST_MIDA_DETAIL_LAND, proj, true), fill: pal.kenyaFill, stroke: pal.kenyaStroke, 'stroke-width': 1.8 }));
+        if (state.layers.parks) {
+          cam.appendChild(el('path', { d: ptsToPath(WATAMU_MARINE_PARK, proj, true), fill: pal.marineFill, stroke: pal.marineStroke, 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }));
+        }
+        // Coast highway C115 / B8
+        cam.appendChild(el('path', { d: ptsToPath(COAST_ROAD, proj), fill: 'none', stroke: pal.bgRoad, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      } else {
+        // Kenya, Rift, or Nairobi
+        if (view.id === 'kenya') {
+          cam.appendChild(el('path', { d: ptsToPath(EAST_AFRICA_LAND, proj, true), fill: pal.landNeighbor, stroke: pal.landStroke, 'stroke-width': 1.2 }));
+          NEIGHBOR_BORDERS.forEach(b => {
+            cam.appendChild(el('path', { d: ptsToPath(b, proj), fill: 'none', stroke: pal.landStroke, 'stroke-width': 1.1, 'stroke-dasharray': '5 4' }));
+          });
+          cam.appendChild(el('path', { d: ptsToPath(KENYA_BORDER, proj, true), fill: pal.kenyaFill, stroke: pal.kenyaStroke, 'stroke-width': 2 }));
+        } else {
+          // Fill land softly for Rift & Nairobi
+          cam.appendChild(el('rect', { x: -400, y: -400, width: SVG_W + 800, height: SVG_H + 800, fill: pal.kenyaFill }));
+          if (view.id === 'rift') {
+            cam.appendChild(el('path', { d: ptsToPath(KENYA_BORDER, proj, true), fill: pal.kenyaFill, stroke: pal.kenyaStroke, 'stroke-width': 2, 'stroke-dasharray': '8 4' }));
+          }
+        }
+
+        // Lakes & Parks
+        if (state.layers.parks || view.id === 'kenya') {
+          if (view.id === 'kenya') {
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_VICTORIA, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 1.2 }));
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_TURKANA, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 1 }));
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_MAGADI, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 0.8 }));
+          }
+          if (view.id === 'kenya' || view.id === 'rift') {
+            if (state.layers.parks) {
+              cam.appendChild(el('path', { d: ptsToPath(MASAI_MARA_POLY, proj, true), fill: pal.parkFill, stroke: pal.parkStroke, 'stroke-width': 1.5, 'stroke-dasharray': '5 3' }));
+              cam.appendChild(el('path', { d: ptsToPath(LAKE_NAKURU_PARK, proj, true), fill: pal.parkFill, stroke: pal.parkStroke, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+            }
+            cam.appendChild(el('path', { d: ptsToPath(MARA_RIVER, proj), fill: 'none', stroke: pal.river, 'stroke-width': view.id === 'rift' ? 2.4 : 1.5, 'stroke-linecap': 'round' }));
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_NAIVASHA, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 1.2 }));
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_OLOIDEN, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 0.9 }));
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_ELEMENTAITA, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 0.9 }));
+            cam.appendChild(el('path', { d: ptsToPath(LAKE_NAKURU, proj, true), fill: pal.lakeFill, stroke: pal.lakeStroke, 'stroke-width': 1.1 }));
+          }
+          if (view.id === 'nairobi') {
+            if (state.layers.parks) {
+              cam.appendChild(el('path', { d: ptsToPath(NAIROBI_NAT_PARK, proj, true), fill: pal.parkFill, stroke: pal.parkStroke, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }));
+            }
+            NAIROBI_ROADS.forEach(r => {
+              cam.appendChild(el('path', { d: ptsToPath(r, proj), fill: 'none', stroke: pal.bgRoad, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+            });
+          }
+        }
+      }
+
+      // --- 2. Subtle Graticule & Equator ---
+      const step = view.graticuleStep;
+      const b = view.bounds;
+      for (let lon = Math.ceil(b.minLon / step) * step; lon <= b.maxLon; lon += step) {
+        const [x1, y1] = proj.project(lon, b.minLat - 1);
+        const [x2, y2] = proj.project(lon, b.maxLat + 1);
+        cam.appendChild(el('line', { x1, y1, x2, y2, stroke: pal.oceanGrid, 'stroke-width': 0.9 }));
+      }
+      for (let lat = Math.ceil(b.minLat / step) * step; lat <= b.maxLat; lat += step) {
+        const [x1, y1] = proj.project(b.minLon - 2, lat);
+        const [x2, y2] = proj.project(b.maxLon + 2, lat);
+        cam.appendChild(el('line', { x1, y1, x2, y2, stroke: pal.oceanGrid, 'stroke-width': 0.9 }));
+      }
+
+      // Equator line (0°) on Kenya & International views
+      if (view.id === 'kenya' || view.id === 'intl') {
+        const [ex1, ey] = proj.project(b.minLon - 2, 0);
+        const [ex2] = proj.project(b.maxLon + 2, 0);
+        cam.appendChild(el('line', { x1: ex1, y1: ey, x2: ex2, y2: ey, stroke: pal.equator, 'stroke-width': 1.2, 'stroke-dasharray': '7 5', opacity: 0.72 }));
+        const lblX = view.id === 'kenya' ? proj.project(41.55, 0)[0] : proj.project(45.5, 0)[0];
+        cam.appendChild(el('text', {
+          x: lblX, y: ey - 6, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600,
+          fill: pal.equator, stroke: pal.halo, 'stroke-width': 3, class: 'svg-label', opacity: 0.9
+        }, 'Ισημερινός (0°)'));
+      }
+
+      // --- 3. Country / Water Labels (subtle background) ---
+      const addRegionLabel = (lon, lat, text, size = 12, italic = false, color = pal.mutedText, weight = 600) => {
+        const [x, y] = proj.project(lon, lat);
+        cam.appendChild(el('text', {
+          x, y, 'text-anchor': 'middle', 'font-size': size,
+          'font-style': italic ? 'italic' : 'normal', 'font-weight': weight,
+          fill: color, stroke: pal.halo, 'stroke-width': 3, opacity: 0.85,
+          class: 'svg-label', 'letter-spacing': italic ? '0.06em' : '0.08em'
+        }, text));
+      };
+
+      if (view.id === 'kenya') {
+        addRegionLabel(38.1, 1.35, 'ΚΕΝΥΑ', 15, false, pal.text, 700);
+        addRegionLabel(37.2, 4.7, 'ΑΙΘΙΟΠΙΑ', 12);
+        addRegionLabel(41.7, 1.2, 'ΣΟΜΑΛΙΑ', 12);
+        addRegionLabel(35.8, -3.55, 'ΤΑΝΖΑΝΙΑ', 12);
+        addRegionLabel(33.7, 1.8, 'ΟΥΓΚΑΝΤΑ', 12);
+        addRegionLabel(41.15, -3.65, 'Ινδικός', 12, true, pal.lakeStroke);
+        addRegionLabel(41.15, -3.95, 'Ωκεανός', 12, true, pal.lakeStroke);
+        addRegionLabel(33.6, -1.1, 'Λ. Βικτόρια', 12, true, pal.lakeStroke, 500);
+        addRegionLabel(36.35, 3.55, 'Λ. Τουρκάνα', 12, true, pal.lakeStroke, 500);
+        if (state.layers.parks) {
+          addRegionLabel(35.12, -1.35, 'Μασάι Μάρα', 12, true, pal.parkStroke, 600);
+        }
+      } else if (view.id === 'intl') {
+        addRegionLabel(22.5, 39.6, 'ΕΛΛΑΔΑ', 12);
+        addRegionLabel(29.0, 26.8, 'ΑΙΓΥΠΤΟΣ', 12);
+        addRegionLabel(30.0, 16.0, 'ΣΟΥΔΑΝ', 12);
+        addRegionLabel(39.5, 9.0, 'ΑΙΘΙΟΠΙΑ', 12);
+        addRegionLabel(38.0, 1.0, 'ΚΕΝΥΑ', 12, false, pal.text, 700);
+        addRegionLabel(43.2, 23.0, 'ΣΑΟΥΔ. ΑΡΑΒΙΑ', 12);
+        addRegionLabel(25.0, 34.0, 'Μεσόγειος', 12, true, pal.lakeStroke, 500);
+        addRegionLabel(38.5, 20.0, 'Ερυθρά Θάλ.', 12, true, pal.lakeStroke, 500);
+        addRegionLabel(44.5, -2.5, 'Ινδικός Ωκεανός', 12, true, pal.lakeStroke, 500);
+      } else if (view.id === 'rift') {
+        if (state.layers.parks) {
+          addRegionLabel(35.12, -1.49, 'Εθνικό Πάρκο Μασάι Μάρα', 12, true, pal.parkStroke, 600);
+          addRegionLabel(36.08, -0.46, 'Πάρκο Νακούρου', 12, true, pal.parkStroke, 600);
+        }
+        addRegionLabel(35.25, -1.78, 'ΤΑΝΖΑΝΙΑ (Σερενγκέτι)', 12);
+        addRegionLabel(36.25, -0.52, 'Λ. Elementaita', 12, true, pal.lakeStroke, 500);
+      } else if (view.id === 'nairobi') {
+        if (state.layers.parks) {
+          addRegionLabel(36.845, -1.380, 'Εθνικό Πάρκο Ναϊρόμπι', 12, true, pal.parkStroke, 600);
+        }
+      } else if (view.id === 'coast') {
+        addRegionLabel(40.135, -3.37, 'Ινδικός Ωκεανός', 13, true, pal.lakeStroke, 600);
+        addRegionLabel(39.96, -3.315, 'Mida Creek', 12, true, pal.lakeStroke, 500);
+        if (state.layers.parks) {
+          addRegionLabel(40.04, -3.405, 'Ύφαλος', 12, true, pal.marineStroke, 500);
+        }
+      }
+
+      // --- 4. Route Legs ---
+      let animatedPathNode = null;
+
+      LEGS.forEach(leg => {
+        if (!leg.views.includes(view.id)) return;
+        // Layer visibility
+        if ((leg.mode === 'road' || leg.mode === 'safari' || leg.mode === 'excursion') && !state.layers.roads) return;
+        if (leg.mode === 'dom' && !state.layers.domesticFlights) return;
+        if (leg.mode === 'intl' && !state.layers.intlFlights) return;
+
+        const isSelected = state.selectedDay === leg.day;
+        const isDimmed = state.selectedDay !== null && !isSelected;
+
+        let color = pal.road;
+        let arrowId = 'arr-road';
+        let dash = null;
+        let width = isSelected ? 4.2 : 2.8;
+
+        if (leg.mode === 'safari') { color = pal.safari; arrowId = 'arr-safari'; dash = '4 5'; }
+        if (leg.mode === 'excursion') { color = pal.excursion; arrowId = 'arr-excursion'; dash = '7 4'; }
+        if (leg.mode === 'dom') { color = pal.dom; arrowId = 'arr-dom'; dash = '8 5'; }
+        if (leg.mode === 'intl') { color = pal.intl; arrowId = 'arr-intl'; dash = '9 5'; }
+
+        let d = '';
+        let midPt = null;
+        if (leg.coords) {
+          d = ptsToPath(leg.coords, proj);
+          const midIdx = Math.floor(leg.coords.length / 2);
+          midPt = proj.project(leg.coords[midIdx][0], leg.coords[midIdx][1]);
+        } else {
+          const cp = curvePath(leg.from, leg.to, leg.bend, proj);
+          d = cp.d;
+          midPt = cp.mid;
+        }
+
+        const pathAttrs = {
+          d,
+          fill: 'none',
+          stroke: isDimmed ? pal.mutedText : color,
+          'stroke-width': isDimmed ? 1.8 : width,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          opacity: isDimmed ? 0.28 : 0.94,
+          'marker-end': isDimmed ? null : `url(#${arrowId})`
+        };
+        if (dash && !isSelected) pathAttrs['stroke-dasharray'] = dash;
+        if (isSelected) {
+          // Soft glow underlay
+          cam.appendChild(el('path', {
+            d, fill: 'none', stroke: color, 'stroke-width': 9,
+            'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.22
+          }));
+          pathAttrs.class = 'route-animated';
+        }
+
+        const pNode = el('path', pathAttrs);
+        pNode.style.cursor = 'pointer';
+        pNode.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectDay(leg.day, false);
+        });
+        pNode.addEventListener('mousemove', (e) => showTooltip(e, `Μέρα ${leg.day}`, leg.label, `Κλικ για λεπτομέρειες`));
+        pNode.addEventListener('mouseleave', hideTooltip);
+        cam.appendChild(pNode);
+
+        if (isSelected && !animatedPathNode) animatedPathNode = { node: pNode, color };
+
+        // Subtle mid-flight badges on intl view
+        if (view.id === 'intl' && !isDimmed && midPt) {
+          const badge = leg.id === 'd1_ath_cai' ? 'MS 748 · 1.107 χλμ' :
+                        leg.id === 'd1_cai_nbo' ? 'MS 849 · 3.545 χλμ' :
+                        leg.id === 'd10_nbo_cai' ? 'MS 850' :
+                        leg.id === 'd10_cai_ath' ? 'MS 749' : '';
+          if (badge) {
+            const dx = (leg.id === 'd1_cai_nbo' || leg.id === 'd1_ath_cai') ? -10 : 10;
+            const anchor = dx > 0 ? 'start' : 'end';
+            cam.appendChild(el('text', {
+              x: midPt[0] + dx, y: midPt[1] - 4,
+              'text-anchor': anchor, 'font-size': 12, 'font-weight': 600,
+              fill: pal.intl, stroke: pal.halo, 'stroke-width': 3.5, class: 'svg-label'
+            }, badge));
+          }
+        }
+        // Subtle domestic flight badge on Kenya view
+        if (view.id === 'kenya' && !isDimmed && midPt && (leg.id === 'd7_flight_myd' || leg.id === 'd9_flight_nbo')) {
+          const txt = leg.id === 'd7_flight_myd' ? 'Μέρα 7 (~412 χλμ)' : 'Μέρα 9';
+          const oy = leg.id === 'd7_flight_myd' ? -10 : 18;
+          cam.appendChild(el('text', {
+            x: midPt[0], y: midPt[1] + oy,
+            'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600,
+            fill: pal.dom, stroke: pal.halo, 'stroke-width': 3.5, class: 'svg-label'
+          }, txt));
+        }
+      });
+
+      // International direction vector exiting north on Kenya view
+      if (view.id === 'kenya' && state.layers.intlFlights) {
+        const [nx, ny] = proj.project(36.9258, -1.3186);
+        const [tx, ty] = proj.project(35.3, 4.9);
+        cam.appendChild(el('path', {
+          d: `M${nx.toFixed(1)},${ny.toFixed(1)} Q${((nx+tx)/2 - 12).toFixed(1)},${((ny+ty)/2).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}`,
+          fill: 'none', stroke: pal.intl, 'stroke-width': 2.2, 'stroke-dasharray': '6 5',
+          opacity: state.selectedDay && state.selectedDay !== 1 && state.selectedDay !== 10 ? 0.25 : 0.85,
+          'marker-end': 'url(#arr-intl)'
+        }));
+        cam.appendChild(el('text', {
+          x: tx + 10, y: ty + 14, 'font-size': 12, 'font-weight': 600,
+          fill: pal.intl, stroke: pal.halo, 'stroke-width': 3.5, class: 'svg-label'
+        }, 'προς/από Κάιρο & Αθήνα'));
+      }
+
+      // Animated moving dot along selected leg
+      if (animatedPathNode) {
+        const dot = el('circle', {
+          r: 5.5, fill: animatedPathNode.color, stroke: pal.pinStroke, 'stroke-width': 2
+        });
+        cam.appendChild(dot);
+        const totalLen = animatedPathNode.node.getTotalLength();
+        const startT = performance.now();
+        const dur = 2800;
+        const tick = (now) => {
+          const p = ((now - startT) % dur) / dur;
+          const pt = animatedPathNode.node.getPointAtLength(p * totalLen);
+          dot.setAttribute('cx', pt.x.toFixed(1));
+          dot.setAttribute('cy', pt.y.toFixed(1));
+          activeAnimRaf = requestAnimationFrame(tick);
+        };
+        activeAnimRaf = requestAnimationFrame(tick);
+      }
+
+      // --- 5. Markers & Labels ---
+      const offsets = LABEL_OFFSETS[view.id] || {};
+      const activeDayObj = state.selectedDay ? DAYS.find(d => d.day === state.selectedDay) : null;
+
+      Object.values(POINTS).forEach(pt => {
+        if (!pt.views.includes(view.id)) return;
+        if (pt.type === 'hotel' && !state.layers.hotels) return;
+        if ((pt.type === 'city_small' || pt.type === 'ref' || pt.type === 'peak') && !state.layers.cities) return;
+
+        const [x, y] = proj.project(pt.lon, pt.lat);
+        const isFocused = activeDayObj ? activeDayObj.focusPoints.includes(pt.id) : false;
+        const cfg = offsets[pt.id] || { dx: 10, dy: -6, anchor: 'start' };
+
+        let r = 5.5, fill = pal.city, textColor = pal.text, fontWeight = 600;
+        if (pt.type === 'hotel') { r = 7.5; fill = pal.hotel; fontWeight = 700; }
+        else if (pt.type === 'airport') { r = 7; fill = view.id === 'intl' ? pal.intl : pal.dom; fontWeight = 700; }
+        else if (pt.type === 'airport_small') { r = 5.5; fill = pal.dom; }
+        else if (pt.type === 'poi') { r = 6; fill = pt.id === 'Nakuru' ? pal.excursion : pal.safari; }
+        else if (pt.type === 'poi_small') { r = 4.5; fill = pal.safari; }
+        else if (pt.type === 'city_small') { r = 3.5; fill = pal.city; textColor = pal.mutedText; fontWeight = 500; }
+        else if (pt.type === 'ref') { r = 3.2; fill = pal.mutedText; textColor = pal.mutedText; fontWeight = 500; }
+        else if (pt.type === 'peak') { r = 0; textColor = pal.mutedText; fontWeight = 500; }
+
+        const g = el('g', { style: 'cursor:pointer' });
+        if (isFocused) {
+          g.appendChild(el('circle', {
+            cx: x, cy: y, r: r + 5, fill: 'none', stroke: fill, 'stroke-width': 2.5, class: 'pulse-ring'
+          }));
+        }
+
+        if (pt.type === 'peak') {
+          g.appendChild(el('polygon', {
+            points: `${x},${y - 7} ${x - 6},${y + 4} ${x + 6},${y + 4}`,
+            fill: pal.mutedText, stroke: pal.pinStroke, 'stroke-width': 1
+          }));
+        } else if (pt.type === 'hotel') {
+          // Diamond-ish / square pin for hotels
+          g.appendChild(el('circle', {
+            cx: x, cy: y, r: r + 1.5, fill, stroke: pal.pinStroke, 'stroke-width': 2.2
+          }));
+          g.appendChild(el('rect', {
+            x: x - 3.2, y: y - 3.2, width: 6.4, height: 6.4, rx: 1, fill: pal.pinStroke
+          }));
+        } else if (pt.type === 'poi' && pt.order && view.id === 'nairobi') {
+          g.appendChild(el('circle', { cx: x, cy: y, r: 9.5, fill: pal.road, stroke: pal.pinStroke, 'stroke-width': 2 }));
+          g.appendChild(el('text', {
+            x, y: y + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: pal.isLight ? '#ffffff' : '#0f172a'
+          }, pt.order));
+        } else {
+          g.appendChild(el('circle', {
+            cx: x, cy: y, r, fill, stroke: pal.pinStroke, 'stroke-width': 1.8
+          }));
+        }
+
+        g.addEventListener('mousemove', (e) => {
+          const coords = `${Math.abs(pt.lat).toFixed(3)}°${pt.lat >= 0 ? 'Β' : 'Ν'}, ${pt.lon.toFixed(3)}°Α`;
+          showTooltip(e, pt.name, pt.sub, coords);
+        });
+        g.addEventListener('mouseleave', hideTooltip);
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (pt.hotelId) {
+            const h = HOTELS.find(hh => hh.id === pt.hotelId);
+            if (h) selectDay(h.day, false);
+          } else if (pt.id === 'Nakuru') selectDay(6, false);
+          else if (pt.id === 'MaraRiver' || pt.id === 'MaasaiVillage') selectDay(4, false);
+          else if (pt.id === 'NaivashaLake') selectDay(5, false);
+          else if (pt.id === 'MarinePark') selectDay(8, false);
+          else if (pt.id === 'Giraffe' || pt.id === 'Carnivore' || pt.id === 'KICC' || pt.id === 'CityMarket' || pt.id === 'Railway') selectDay(2, false);
+          else if (pt.id === 'ATH' || pt.id === 'CAI') selectDay(1, false);
+          else if (pt.id === 'MYD') selectDay(7, false);
+        });
+        cam.appendChild(g);
+
+        // Label
+        if (!cfg.skip) {
+          const labelTxt = SHORT_NAME[pt.id] || pt.name;
+          cam.appendChild(el('text', {
+            x: x + cfg.dx, y: y + cfg.dy,
+            'text-anchor': cfg.anchor,
+            'font-size': 12,
+            'font-weight': fontWeight,
+            fill: isFocused ? fill : textColor,
+            stroke: pal.halo,
+            'stroke-width': 3.5,
+            class: 'svg-label',
+            opacity: activeDayObj && !isFocused && (pt.type === 'ref' || pt.type === 'city_small') ? 0.5 : 1
+          }, labelTxt));
+        }
+      });
+
+      // --- 6. Fixed HUD Overlay (Scale Bar + Compass North) ---
+      const hud = el('g', { id: 'mapHud' });
+      // Scale bar bottom-left
+      const sb = el('g', { id: 'scaleBarGroup', transform: `translate(14, ${SVG_H - 40})` });
+      sb.appendChild(el('rect', { class: 'sb-bg', x: 0, y: 0, width: 110, height: 28, rx: 8, fill: pal.scaleBg, stroke: pal.landStroke, 'stroke-width': 0.8 }));
+      sb.appendChild(el('line', { class: 'sb-line', x1: 11, y1: 19, x2: 88, y2: 19, stroke: pal.text, 'stroke-width': 2 }));
+      sb.appendChild(el('line', { x1: 11, y1: 14, x2: 11, y2: 20, stroke: pal.text, 'stroke-width': 1.6 }));
+      sb.appendChild(el('line', { class: 'sb-tick-r', x1: 88, y1: 14, x2: 88, y2: 20, stroke: pal.text, 'stroke-width': 1.6 }));
+      sb.appendChild(el('text', { class: 'sb-label', x: 49, y: 12, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: pal.text }, '— χλμ'));
+      hud.appendChild(sb);
+
+      // Minimal North arrow bottom-right
+      const comp = el('g', { transform: `translate(${SVG_W - 34}, ${SVG_H - 36})` });
+      comp.appendChild(el('circle', { cx: 0, cy: 0, r: 16, fill: pal.scaleBg, stroke: pal.landStroke, 'stroke-width': 0.8 }));
+      comp.appendChild(el('polygon', { points: '0,-11 -4.5,1 0,-1.5 4.5,1', fill: pal.equator }));
+      comp.appendChild(el('text', { x: 0, y: 12, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: pal.text }, 'Β'));
+      hud.appendChild(comp);
+
+      svg.appendChild(hud);
+
+      // Header text & active chip
+      document.getElementById('viewTitle').textContent = view.title;
+      const chip = document.getElementById('mapActiveChip');
+      if (activeDayObj) {
+        chip.classList.remove('hidden');
+        document.getElementById('mapActiveChipTitle').textContent = `${activeDayObj.day}η μέρα (${activeDayObj.date}) · ${activeDayObj.short}`;
+        document.getElementById('mapActiveChipSub').textContent = `${activeDayObj.duration}`;
+      } else {
+        chip.classList.add('hidden');
+      }
+
+      applyCameraTransform();
+      renderLegend(pal);
+    }
+
+    function renderLegend(pal) {
+      const items = [
+        { color: pal.road, dash: false, label: 'Οδική διαδρομή' },
+        { color: pal.safari, dash: true, label: 'Σαφάρι / χαλάρωση' },
+        { color: pal.excursion, dash: true, label: 'Εκδρομή Νακούρου' },
+        { color: pal.dom, dash: true, label: 'Εσωτ. πτήση' },
+        { color: pal.intl, dash: true, label: 'Διεθνής πτήση' },
+        { dot: pal.hotel, label: 'Ξενοδοχείο (2 νύχτες)' }
+      ];
+      document.getElementById('legendBar').innerHTML = items.map(it => {
+        if (it.dot) {
+          return `<span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${it.dot}"></span>${it.label}</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5"><span class="inline-block w-5 h-0 border-t-[3px]" style="border-color:${it.color};border-style:${it.dash ? 'dashed' : 'solid'}"></span>${it.label}</span>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. TOOLTIP, PAN & ZOOM
+    // =========================================================================
+    const tooltip = document.getElementById('mapTooltip');
+    const container = document.getElementById('mapContainer');
+
+    function showTooltip(e, title, sub, meta) {
+      const rect = container.getBoundingClientRect();
+      document.getElementById('ttTitle').textContent = title;
+      document.getElementById('ttSub').textContent = sub || '';
+      document.getElementById('ttMeta').textContent = meta || '';
+      tooltip.classList.remove('hidden');
+      let lx = e.clientX - rect.left + 12;
+      let ly = e.clientY - rect.top + 12;
+      if (lx + 240 > rect.width) lx = e.clientX - rect.left - 245;
+      if (ly + 90 > rect.height) ly = e.clientY - rect.top - 90;
+      tooltip.style.left = Math.max(8, lx) + 'px';
+      tooltip.style.top = Math.max(8, ly) + 'px';
+    }
+    function hideTooltip() { tooltip.classList.add('hidden'); }
+
+    const activePointers = new Map();
+    let dragging = false, dragStart = null, pinchStart = null;
+
+    function getSvgPoint(clientX, clientY) {
+      const rect = container.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) * (SVG_W / rect.width),
+        y: (clientY - rect.top) * (SVG_H / rect.height)
+      };
+    }
+
+    container.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      container.setPointerCapture(e.pointerId);
+      if (activePointers.size === 1) {
+        dragging = true;
+        pinchStart = null;
+        container.classList.add('dragging');
+        dragStart = { x: e.clientX, y: e.clientY, px: state.panX, py: state.panY };
+      } else if (activePointers.size === 2) {
+        dragging = false;
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const mid = getSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
+        pinchStart = { dist: Math.max(10, dist), zoom: state.zoom, mid, px: state.panX, py: state.panY };
+      }
+    });
+
+    container.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2 && pinchStart) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const nextZoom = Math.max(0.85, Math.min(5.0, pinchStart.zoom * (dist / pinchStart.dist)));
+        const ratio = nextZoom / pinchStart.zoom;
+        const curMid = getSvgPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
+        state.panX = curMid.x - (pinchStart.mid.x - pinchStart.px) * ratio;
+        state.panY = curMid.y - (pinchStart.mid.y - pinchStart.py) * ratio;
+        state.zoom = nextZoom;
+        applyCameraTransform();
+      } else if (dragging && dragStart && activePointers.size === 1) {
+        const rect = container.getBoundingClientRect();
+        const sx = SVG_W / rect.width;
+        const sy = SVG_H / rect.height;
+        state.panX = dragStart.px + (e.clientX - dragStart.x) * sx;
+        state.panY = dragStart.py + (e.clientY - dragStart.y) * sy;
+        applyCameraTransform();
+      }
+    });
+
+    const endDrag = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStart = null;
+      if (activePointers.size === 1) {
+        const rem = Array.from(activePointers.values())[0];
+        dragging = true;
+        dragStart = { x: rem.x, y: rem.y, px: state.panX, py: state.panY };
+      } else if (activePointers.size === 0) {
+        dragging = false;
+        dragStart = null;
+        container.classList.remove('dragging');
+      }
+    };
+    container.addEventListener('pointerup', endDrag);
+    container.addEventListener('pointercancel', endDrag);
+
+    function zoomAround(factor, cx = SVG_W / 2, cy = SVG_H / 2) {
+      const next = Math.max(0.85, Math.min(5.0, state.zoom * factor));
+      const ratio = next / state.zoom;
+      state.panX = cx - (cx - state.panX) * ratio;
+      state.panY = cy - (cy - state.panY) * ratio;
+      state.zoom = next;
+      applyCameraTransform();
+    }
+
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = container.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) * (SVG_W / rect.width);
+      const cy = (e.clientY - rect.top) * (SVG_H / rect.height);
+      zoomAround(e.deltaY < 0 ? 1.18 : 1 / 1.18, cx, cy);
+    }, { passive: false });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => zoomAround(1.3));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => zoomAround(1 / 1.3));
+    document.getElementById('resetViewBtn').addEventListener('click', () => {
+      state.zoom = 1; state.panX = 0; state.panY = 0;
+      applyCameraTransform();
+    });
+
+    // =========================================================================
+    // 7. UI CONTROLS: TABS, LAYERS, DAYS, PLAY TOUR, REFERENCE PANEL
+    // =========================================================================
+    function renderViewTabs() {
+      const wrap = document.getElementById('viewTabs');
+      wrap.innerHTML = VIEWS.map(v => {
+        const active = v.id === state.viewId;
+        return `<button type="button" data-view="${v.id}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-85'
+        }">${v.label}</button>`;
+      }).join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewId = btn.dataset.view;
+          state.zoom = 1; state.panX = 0; state.panY = 0;
+          renderViewTabs();
+          renderMap();
+        });
+      });
+    }
+
+    function renderLayerChips() {
+      const pal = getPalette();
+      document.querySelectorAll('.layer-chip').forEach(btn => {
+        const key = btn.dataset.layer;
+        const meta = LAYER_META.find(m => m.key === key);
+        const on = state.layers[key];
+        btn.className = `layer-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium transition cursor-pointer ${
+          on
+            ? 'border-[var(--primary)] bg-[var(--background)] text-[var(--foreground)]'
+            : 'border-[var(--border)] bg-transparent text-[var(--muted-foreground)] opacity-60'
+        }`;
+        btn.innerHTML = `<span class="inline-block w-2 h-2 rounded-full" style="background:${on ? pal[meta.colorKey] : 'var(--border)'}"></span>${meta.label}`;
+      });
+    }
+
+    document.querySelectorAll('.layer-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.layer;
+        state.layers[key] = !state.layers[key];
+        renderLayerChips();
+        renderMap();
+      });
+    });
+
+    document.getElementById('layersToggleBtn').addEventListener('click', () => {
+      const bar = document.getElementById('layersBar');
+      bar.classList.toggle('hidden');
+      bar.classList.toggle('flex');
+    });
+
+    function selectDay(dayNum, switchView = true) {
+      state.selectedDay = dayNum;
+      const d = dayNum ? DAYS.find(x => x.day === dayNum) : null;
+      if (d && switchView && state.viewId !== d.view) {
+        state.viewId = d.view;
+        state.zoom = 1; state.panX = 0; state.panY = 0;
+        renderViewTabs();
+      }
+      renderDayUI();
+      renderMap();
+    }
+
+    function renderDayUI() {
+      // Pills
+      const pills = document.getElementById('dayPills');
+      pills.innerHTML = DAYS.map(d => {
+        const active = state.selectedDay === d.day;
+        return `<button type="button" data-day="${d.day}" class="py-1.5 rounded-lg text-xs font-semibold tabular-nums transition cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]'
+        }">Μ${d.day}</button>`;
+      }).join('');
+      pills.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => selectDay(Number(btn.dataset.day), true));
+      });
+
+      // Detail Card
+      const detail = document.getElementById('dayDetail');
+      if (!state.selectedDay) {
+        detail.innerHTML = `
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Συνολική επισκόπηση</div>
+            <p class="text-sm text-[var(--foreground)]">
+              Εμφανίζονται όλες οι διαδρομές του ταξιδιού. Πατήστε <strong>Μ1–Μ10</strong>, ένα σημείο στον χάρτη ή το κουμπί <strong>Ξενάγηση</strong> για να δείτε κάθε ημέρα αναλυτικά.
+            </p>
+            <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
+              <div class="flex justify-between border-b border-[var(--card-border)] pb-1">
+                <span class="text-[var(--muted-foreground)]">Ναϊρόμπι (PrideInn Westlands)</span>
+                <span class="font-semibold">2 νύχτες</span>
+              </div>
+              <div class="flex justify-between border-b border-[var(--card-border)] pb-1">
+                <span class="text-[var(--muted-foreground)]">Μασάι Μάρα (Jambo Mara)</span>
+                <span class="font-semibold">2 νύχτες</span>
+              </div>
+              <div class="flex justify-between border-b border-[var(--card-border)] pb-1">
+                <span class="text-[var(--muted-foreground)]">Λ. Ναϊβάσα (Kongoni Lodge)</span>
+                <span class="font-semibold">2 νύχτες</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Watamu (Temple Point)</span>
+                <span class="font-semibold">2 νύχτες</span>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const d = DAYS.find(x => x.day === state.selectedDay);
+        const h = d.hotelId ? HOTELS.find(hh => hh.id === d.hotelId) : null;
+        detail.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+                ${d.day}η μέρα · ${d.date}
+              </span>
+              <span class="text-xs text-[var(--muted-foreground)] text-right">${d.distance}</span>
+            </div>
+            <h3 class="text-sm font-bold text-[var(--foreground)] leading-snug">${d.title}</h3>
+            <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+              <div><strong class="text-[var(--foreground)]">Μετακίνηση:</strong> ${d.transport}</div>
+              <div><strong class="text-[var(--foreground)]">Διάρκεια:</strong> ${d.duration}</div>
+            </div>
+            <ul class="space-y-1 text-xs text-[var(--foreground)] list-disc pl-4">
+              ${d.highlights.map(x => `<li>${x}</li>`).join('')}
+            </ul>
+            <div class="pt-2 border-t border-[var(--card-border)] text-xs">
+              ${h
+                ? `<div class="flex flex-wrap items-center justify-between gap-1">
+                     <span class="text-[var(--muted-foreground)]">Διαμονή: <strong class="text-[var(--foreground)]">${h.name}</strong></span>
+                     <a href="${h.url}" target="_blank" rel="noopener" class="text-[var(--link)] underline">Ιστοσελίδα ↗</a>
+                   </div>`
+                : `<span class="text-[var(--muted-foreground)]">${d.nightNote}</span>`
+              }
+            </div>
+          </div>`;
+      }
+
+      // Desktop Overview List
+      const list = document.getElementById('dayList');
+      list.innerHTML = DAYS.map(d => {
+        const active = state.selectedDay === d.day;
+        return `<button type="button" data-day="${d.day}" class="w-full text-left px-2.5 py-2 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${
+          active
+            ? 'border-[var(--primary)] bg-[var(--background)]'
+            : 'border-transparent hover:bg-[var(--background)]'
+        }">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-[var(--foreground)] truncate">${d.day}η · ${d.short}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${d.date} · ${d.duration}</div>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)] shrink-0">→</span>
+        </button>`;
+      }).join('');
+      list.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => selectDay(Number(btn.dataset.day), true));
+      });
+
+      document.getElementById('prevDayBtn').disabled = state.selectedDay === 1;
+      document.getElementById('nextDayBtn').disabled = state.selectedDay === 10;
+    }
+
+    document.getElementById('showAllDaysBtn').addEventListener('click', () => {
+      stopTour();
+      state.selectedDay = null;
+      state.viewId = 'kenya';
+      state.zoom = 1; state.panX = 0; state.panY = 0;
+      renderViewTabs();
+      renderDayUI();
+      renderMap();
+    });
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      stopTour();
+      const next = state.selectedDay ? Math.max(1, state.selectedDay - 1) : 10;
+      selectDay(next, true);
+    });
+    document.getElementById('nextDayBtn').addEventListener('click', () => {
+      stopTour();
+      const next = state.selectedDay ? Math.min(10, state.selectedDay + 1) : 1;
+      selectDay(next, true);
+    });
+
+    // Auto Tour
+    function stopTour() {
+      state.playing = false;
+      if (state.playTimer) { clearInterval(state.playTimer); state.playTimer = null; }
+      document.getElementById('playLabel').textContent = 'Ξενάγηση';
+      document.getElementById('playIcon').innerHTML = '<polygon points="6,4 20,12 6,20"></polygon>';
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      if (state.playing) {
+        stopTour();
+        return;
+      }
+      state.playing = true;
+      document.getElementById('playLabel').textContent = 'Παύση';
+      document.getElementById('playIcon').innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      let current = state.selectedDay && state.selectedDay < 10 ? state.selectedDay + 1 : 1;
+      selectDay(current, true);
+      state.playTimer = setInterval(() => {
+        current++;
+        if (current > 10) {
+          stopTour();
+          return;
+        }
+        selectDay(current, true);
+      }, 3600);
+    });
+
+    // Bottom Reference Tabs
+    function renderRefPanel() {
+      document.querySelectorAll('.ref-tab').forEach(btn => {
+        const active = btn.dataset.tab === state.refTab;
+        btn.className = `ref-tab px-3.5 py-2 text-xs font-semibold border-b-2 transition cursor-pointer ${
+          active
+            ? 'border-[var(--primary)] text-[var(--foreground)]'
+            : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+      });
+      const box = document.getElementById('refContent');
+      if (state.refTab === 'flights') {
+        box.innerHTML = `
+          <div class="overflow-x-auto thin-scroll">
+            <table class="w-full text-left text-xs border-collapse min-w-[560px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-semibold">Πτήση</th>
+                  <th class="py-2 pr-3 font-semibold">Ημερομηνία</th>
+                  <th class="py-2 pr-3 font-semibold">Αναχώρηση</th>
+                  <th class="py-2 pr-3 font-semibold">Άφιξη</th>
+                  <th class="py-2 pr-3 font-semibold">Ώρες (τοπικές)</th>
+                  <th class="py-2 font-semibold">Απόσταση*</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${FLIGHTS.map(f => `
+                  <tr class="border-b border-[var(--card-border)] last:border-b-0">
+                    <td class="py-2 pr-3 font-mono font-semibold text-[var(--foreground)]">${f.code}</td>
+                    <td class="py-2 pr-3 tabular-nums">${f.date}</td>
+                    <td class="py-2 pr-3">${f.from}</td>
+                    <td class="py-2 pr-3">${f.to}</td>
+                    <td class="py-2 pr-3 tabular-nums">${f.dep} → ${f.arr}</td>
+                    <td class="py-2 tabular-nums text-[var(--muted-foreground)]">${f.km}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-2.5">
+            Πτήσεις EgyptAir βάσει πίνακα σελ. 5. Για την εσωτερική πτήση Ναϊρόμπι ↔ Μαλίντι δεν αναγράφεται ώρα ούτε αεροδρόμιο (JKIA ή Wilson Airport).
+          </p>`;
+      } else if (state.refTab === 'hotels') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${HOTELS.map(h => `
+              <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">${h.city}</div>
+                  <div class="text-sm font-bold text-[var(--foreground)] mt-0.5">${h.name}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">${h.category}</div>
+                  <div class="text-xs font-medium text-[var(--foreground)] mt-1">${h.nights}</div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+                  <button type="button" data-focus-day="${h.day}" data-focus-view="${h.view}" class="font-semibold text-[var(--primary)] hover:underline cursor-pointer">Δες στον χάρτη</button>
+                  <a href="${h.url}" target="_blank" rel="noopener" class="text-[var(--link)] underline">Site ↗</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>`;
+        box.querySelectorAll('button[data-focus-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stopTour();
+            state.viewId = btn.dataset.focusView;
+            state.zoom = 1; state.panX = 0; state.panY = 0;
+            renderViewTabs();
+            selectDay(Number(btn.dataset.focusDay), false);
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      } else {
+        box.innerHTML = `
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[var(--foreground)]">
+            <li class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3">
+              <strong>1. Αεροπορική εταιρεία (Emirates vs EgyptAir):</strong> Στη σελ. 4 («Περιλαμβάνονται») αναφέρεται <em>«Emirates μέσω Dubai»</em>, ενώ στις σελ. 1, 3 και στον πίνακα πτήσεων της σελ. 5 αναγράφεται <strong>EgyptAir μέσω Καΐρου</strong> (MS 748 / 849 / 850 / 749). Ο χάρτης ακολουθεί τον αναλυτικό πίνακα EgyptAir.
+            </li>
+            <li class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3">
+              <strong>2. Διάρκεια (11 μέρες vs 10 ημερολογιακές μέρες):</strong> Ο τίτλος γράφει <em>«11 μέρες/8 νύχτες»</em>, ενώ το αναλυτικό πρόγραμμα περιλαμβάνει <strong>1η μέρα (03/07/27) έως 10η μέρα (12/07/27)</strong>, δηλαδή 10 ημερολογιακές μέρες και 8 διανυκτερεύσεις σε ξενοδοχεία.
+            </li>
+            <li class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3">
+              <strong>3. Βράδυ 11→12/07 στο Ναϊρόμπι:</strong> Η 9η μέρα (11/07) αναφέρει βραδινή άφιξη από Μαλίντι στο Ναϊρόμπι και η 10η μέρα (12/07) πτήση επιστροφής στις <strong>05:55</strong>. Επειδή οι 2 νύχτες στο PrideInn Westlands καλύπτουν την άφιξη 04/07 (01:55) και το βράδυ 04/07, καλό είναι να επιβεβαιωθεί με το γραφείο αν θα υπάρχει ξενοδοχείο/late checkout ή αναμονή στο αεροδρόμιο το βράδυ 11/07.
+            </li>
+            <li class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3 text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">Γεωγραφική σημείωση:</strong> Το πρόγραμμα περιγράφει το Ναϊρόμπι ως «ακριβώς πάνω στον Ισημερινό». Στην πραγματικότητα βρίσκεται περίπου 143 χλμ νοτίως του Ισημερινού (1°17′Ν), ο οποίος τέμνει την Κένυα βορειότερα (κοντά στη Λίμνη Νακούρου &amp; το Όρος Κένυα), όπως φαίνεται στον χάρτη.
+            </li>
+          </ul>`;
+      }
+    }
+
+    document.querySelectorAll('.ref-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.refTab = btn.dataset.tab;
+        renderRefPanel();
+      });
+    });
+
+    // Live Theme Sync
+    window.addEventListener('themechange', () => {
+      renderLayerChips();
+      renderMap();
+    });
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        updateThemeBtn();
+        renderLayerChips();
+        renderMap();
+      });
+    }
+
+    // Theme persistence & manual toggle
+    function applyStoredTheme() {
+      try {
+        const t = localStorage.getItem('kenya-map-theme');
+        document.documentElement.classList.remove('light', 'dark');
+        if (t === 'light' || t === 'dark') document.documentElement.classList.add(t);
+      } catch (_) {}
+      updateThemeBtn();
+    }
+    function updateThemeBtn() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      const isLight = getPalette().isLight;
+      btn.textContent = isLight ? '🌙' : '☀️';
+      btn.title = isLight ? 'Εναλλαγή σε σκοτεινό θέμα' : 'Εναλλαγή σε φωτεινό θέμα';
+    }
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const next = getPalette().isLight ? 'dark' : 'light';
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(next);
+        try { localStorage.setItem('kenya-map-theme', next); } catch (_) {}
+        updateThemeBtn();
+        renderLayerChips();
+        renderMap();
+      });
+    }
+    applyStoredTheme();
+
+    // Initial render
+    renderViewTabs();
+    renderLayerChips();
+    renderDayUI();
+    renderRefPanel();
+    renderMap();
+  </script>
+</body>
+</html>
