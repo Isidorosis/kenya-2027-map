@@ -835,28 +835,28 @@
     ];
 
     const POINTS = {
-      ATH: { id: 'ATH', name: 'Αθήνα (ATH)', short: 'ATH', sub: 'Διεθνές Αεροδρόμιο Ελ. Βενιζέλος', lat: 37.9364, lon: 23.9472, type: 'airport', views: ['intl'], day: 1 },
-      CAI: { id: 'CAI', name: 'Κάιρο (CAI)', short: 'CAI', sub: 'Ενδιάμεσος σταθμός · EgyptAir', lat: 30.1219, lon: 31.4056, type: 'airport', views: ['intl'], day: 1 },
-      NBO: { id: 'NBO', name: 'Ναϊρόμπι (JKIA / NBO)', short: 'JKIA (NBO)', sub: 'Διεθνές Αεροδρόμιο Jomo Kenyatta', lat: -1.3186, lon: 36.9258, type: 'airport', views: ['intl', 'kenya', 'rift', 'nairobi'], day: 2 },
-      WIL: { id: 'WIL', name: 'Wilson Airport (WIL)', short: 'Wilson*', sub: 'Πιθανό αεροδρόμιο εσωτ. πτήσεων*', lat: -1.3200, lon: 36.8150, type: 'airport_small', views: ['nairobi'], day: 7 },
-      PrideInn: { id: 'PrideInn', name: 'PrideInn Westlands', short: 'PrideInn', sub: 'Ξενοδοχείο · 2 νύχτες (Ναϊρόμπι)', lat: -1.2681, lon: 36.8069, type: 'hotel', hotelId: 'nairobi', views: ['nairobi', 'kenya', 'rift'], day: 2 },
-      CityMarket: { id: 'CityMarket', name: 'City Market', short: 'A · City Market', sub: 'Μεγάλη αγορά (φρούτα, ξυλόγλυπτα, μπατίκ)', lat: -1.2836, lon: 36.8195, type: 'poi', badge: 'A', views: ['nairobi'], day: 2 },
-      KICC: { id: 'KICC', name: 'Κέντρο · KICC & Κυβ. κτίρια', short: 'B · KICC', sub: 'Συνεδριακό Κέντρο Kenyatta (1963)', lat: -1.2886, lon: 36.8231, type: 'poi', badge: 'B', views: ['nairobi'], day: 2 },
-      Railway: { id: 'Railway', name: 'Σιδηροδρομικός Σταθμός', short: 'C · Σταθμός', sub: 'Ιστορικός σταθμός Ναϊρόμπι', lat: -1.2917, lon: 36.8286, type: 'poi', badge: 'C', views: ['nairobi'], day: 2 },
-      Giraffe: { id: 'Giraffe', name: 'Giraffe Centre', short: 'D · Giraffe Centre', sub: 'Lang’ata · Καμηλοπαρδάλεις Rothschild', lat: -1.3765, lon: 36.7446, type: 'poi', badge: 'D', views: ['nairobi'], day: 2 },
-      Carnivore: { id: 'Carnivore', name: 'Εστιατόριο Carnivore', short: 'E · Carnivore', sub: 'Βραδινό δείπνο (2η μέρα)', lat: -1.3290, lon: 36.8005, type: 'poi', badge: 'E', views: ['nairobi'], day: 2 },
-      MaiMahiu: { id: 'MaiMahiu', name: 'Mai Mahiu', short: 'Mai Mahiu', sub: 'Διακλάδωση Great Rift Valley', lat: -0.9886, lon: 36.5854, type: 'city_small', views: ['rift'], day: 3 },
-      Narok: { id: 'Narok', name: 'Narok', short: 'Narok', sub: 'Πόλη-πύλη προς Μασάι Μάρα', lat: -1.0783, lon: 35.8601, type: 'city_small', views: ['rift'], day: 3 },
-      JamboMara: { id: 'JamboMara', name: 'Jambo Mara Safari Lodge', short: 'Jambo Mara', sub: 'Ξενοδοχείο · 2 νύχτες (Ololaimutiek)', lat: -1.5947, lon: 35.3841, type: 'hotel', hotelId: 'mara', views: ['kenya', 'rift'], day: 3 },
-      MaraRiver: { id: 'MaraRiver', name: 'Ποταμός Μάρα (Σαφάρι)', short: 'Ποταμός Μάρα', sub: 'Ιπποπόταμοι, κροκόδειλοι & κοπάδια γκνου', lat: -1.3982, lon: 35.1876, type: 'poi', views: ['rift'], day: 4 },
-      MaasaiVillage: { id: 'MaasaiVillage', name: 'Χωριό Μασάι (δώρο)', short: 'Χωριό Μασάι', sub: 'Ενδεικτική τοποθεσία κοντά στο lodge', lat: -1.535, lon: 35.352, type: 'poi_small', views: ['rift'], day: 4 },
-      Kongoni: { id: 'Kongoni', name: 'Naivasha Kongoni Lodge', short: 'Kongoni Lodge', sub: 'Ξενοδοχείο · 2 νύχτες (Ναϊβάσα / Oloiden)', lat: -0.8150, lon: 36.2600, type: 'hotel', hotelId: 'naivasha', views: ['kenya', 'rift'], day: 5 },
-      NaivashaLake: { id: 'NaivashaLake', name: 'Λίμνη Ναϊβάσα', short: 'Λ. Ναϊβάσα', sub: 'Βαρκάδα · ιπποπόταμοι & πτηνά (~1.750 μ.)', lat: -0.7685, lon: 36.3506, type: 'poi', views: ['rift'], day: 5 },
-      Gilgil: { id: 'Gilgil', name: 'Gilgil', short: 'Gilgil', sub: 'Διέλευση προς Νακούρου', lat: -0.4950, lon: 36.3220, type: 'city_small', views: ['rift'], day: 6 },
-      Nakuru: { id: 'Nakuru', name: 'Λίμνη Νακούρου', short: 'Λ. Νακούρου', sub: 'Εθνικό Πάρκο · ροζ φλαμίνγκο & 400+ είδη πτηνών', lat: -0.3609, lon: 36.0885, type: 'poi', color: '#ec4899', views: ['kenya', 'rift'], day: 6 },
-      MYD: { id: 'MYD', name: 'Αεροδρόμιο Μαλίντι (MYD)', short: 'Μαλίντι (MYD)', sub: 'Εσωτερικές πτήσεις Ναϊρόμπι ↔ Μαλίντι', lat: -3.2293, lon: 40.1017, type: 'airport', views: ['kenya', 'coast'], day: 7 },
-      TemplePoint: { id: 'TemplePoint', name: 'Temple Point Resort', short: 'Temple Point', sub: 'Ξενοδοχείο · 2 νύχτες (Watamu / Mida Creek)', lat: -3.3426, lon: 40.0274, type: 'hotel', hotelId: 'watamu', views: ['kenya', 'coast'], day: 7 },
-      MarinePark: { id: 'MarinePark', name: 'Watamu Marine Park', short: 'Marine Park', sub: 'Κοραλλιογενής ύφαλος · snorkeling & καταδύσεις', lat: -3.3678, lon: 40.0164, type: 'poi', color: '#14b8a6', views: ['coast'], day: 8 }
+      ATH: { id: 'ATH', name: 'Αθήνα (ATH)', short: 'ATH', sub: 'Διεθνές Αεροδρόμιο Ελ. Βενιζέλος', gmap: 'Athens International Airport Eleftherios Venizelos, Greece', lat: 37.9364, lon: 23.9472, type: 'airport', views: ['intl'], day: 1 },
+      CAI: { id: 'CAI', name: 'Κάιρο (CAI)', short: 'CAI', sub: 'Ενδιάμεσος σταθμός · EgyptAir', gmap: 'Cairo International Airport, Egypt', lat: 30.1219, lon: 31.4056, type: 'airport', views: ['intl'], day: 1 },
+      NBO: { id: 'NBO', name: 'Ναϊρόμπι (JKIA / NBO)', short: 'JKIA (NBO)', sub: 'Διεθνές Αεροδρόμιο Jomo Kenyatta', gmap: 'Jomo Kenyatta International Airport, Nairobi, Kenya', lat: -1.3186, lon: 36.9258, type: 'airport', views: ['intl', 'kenya', 'rift', 'nairobi'], day: 2 },
+      WIL: { id: 'WIL', name: 'Wilson Airport (WIL)', short: 'Wilson*', sub: 'Πιθανό αεροδρόμιο εσωτ. πτήσεων*', gmap: 'Wilson Airport, Nairobi, Kenya', lat: -1.3200, lon: 36.8150, type: 'airport_small', views: ['nairobi'], day: 7 },
+      PrideInn: { id: 'PrideInn', name: 'PrideInn Westlands', short: 'PrideInn', sub: 'Ξενοδοχείο · 2 νύχτες (Ναϊρόμπι)', gmap: 'PrideInn Westlands Luxury Boutique Hotel, Nairobi, Kenya', lat: -1.2681, lon: 36.8069, type: 'hotel', hotelId: 'nairobi', views: ['nairobi', 'kenya', 'rift'], day: 2 },
+      CityMarket: { id: 'CityMarket', name: 'City Market', short: 'A · City Market', sub: 'Μεγάλη αγορά (φρούτα, ξυλόγλυπτα, μπατίκ)', gmap: 'City Market, Nairobi, Kenya', lat: -1.2836, lon: 36.8195, type: 'poi', badge: 'A', views: ['nairobi'], day: 2 },
+      KICC: { id: 'KICC', name: 'Κέντρο · KICC & Κυβ. κτίρια', short: 'B · KICC', sub: 'Συνεδριακό Κέντρο Kenyatta (1963)', gmap: 'Kenyatta International Convention Centre, Nairobi, Kenya', lat: -1.2886, lon: 36.8231, type: 'poi', badge: 'B', views: ['nairobi'], day: 2 },
+      Railway: { id: 'Railway', name: 'Σιδηροδρομικός Σταθμός', short: 'C · Σταθμός', sub: 'Ιστορικός σταθμός Ναϊρόμπι', gmap: 'Nairobi Railway Station, Kenya', lat: -1.2917, lon: 36.8286, type: 'poi', badge: 'C', views: ['nairobi'], day: 2 },
+      Giraffe: { id: 'Giraffe', name: 'Giraffe Centre', short: 'D · Giraffe Centre', sub: 'Lang’ata · Καμηλοπαρδάλεις Rothschild', gmap: 'Giraffe Centre, Nairobi, Kenya', lat: -1.3765, lon: 36.7446, type: 'poi', badge: 'D', views: ['nairobi'], day: 2 },
+      Carnivore: { id: 'Carnivore', name: 'Εστιατόριο Carnivore', short: 'E · Carnivore', sub: 'Βραδινό δείπνο (2η μέρα)', gmap: 'Carnivore Restaurant, Nairobi, Kenya', lat: -1.3290, lon: 36.8005, type: 'poi', badge: 'E', views: ['nairobi'], day: 2 },
+      MaiMahiu: { id: 'MaiMahiu', name: 'Mai Mahiu', short: 'Mai Mahiu', sub: 'Διακλάδωση Great Rift Valley', gmap: 'Mai Mahiu, Kenya', lat: -0.9886, lon: 36.5854, type: 'city_small', views: ['rift'], day: 3 },
+      Narok: { id: 'Narok', name: 'Narok', short: 'Narok', sub: 'Πόλη-πύλη προς Μασάι Μάρα', gmap: 'Narok, Kenya', lat: -1.0783, lon: 35.8601, type: 'city_small', views: ['rift'], day: 3 },
+      JamboMara: { id: 'JamboMara', name: 'Jambo Mara Safari Lodge', short: 'Jambo Mara', sub: 'Ξενοδοχείο · 2 νύχτες (Ololaimutiek)', gmap: 'Jambo Mara Safari Lodge, Maasai Mara, Kenya', lat: -1.5947, lon: 35.3841, type: 'hotel', hotelId: 'mara', views: ['kenya', 'rift'], day: 3 },
+      MaraRiver: { id: 'MaraRiver', name: 'Ποταμός Μάρα (Σαφάρι)', short: 'Ποταμός Μάρα', sub: 'Ιπποπόταμοι, κροκόδειλοι & κοπάδια γκνου', gmap: 'Mara River, Maasai Mara, Kenya', lat: -1.3982, lon: 35.1876, type: 'poi', views: ['rift'], day: 4 },
+      MaasaiVillage: { id: 'MaasaiVillage', name: 'Χωριό Μασάι (δώρο)', short: 'Χωριό Μασάι', sub: 'Ενδεικτική τοποθεσία κοντά στο lodge', gmap: 'Ololaimutiek, Maasai Mara, Kenya', lat: -1.535, lon: 35.352, type: 'poi_small', views: ['rift'], day: 4 },
+      Kongoni: { id: 'Kongoni', name: 'Naivasha Kongoni Lodge', short: 'Kongoni Lodge', sub: 'Ξενοδοχείο · 2 νύχτες (Ναϊβάσα / Oloiden)', gmap: 'Naivasha Kongoni Lodge, Kenya', lat: -0.8150, lon: 36.2600, type: 'hotel', hotelId: 'naivasha', views: ['kenya', 'rift'], day: 5 },
+      NaivashaLake: { id: 'NaivashaLake', name: 'Λίμνη Ναϊβάσα', short: 'Λ. Ναϊβάσα', sub: 'Βαρκάδα · ιπποπόταμοι & πτηνά (~1.750 μ.)', gmap: 'Lake Naivasha, Kenya', lat: -0.7685, lon: 36.3506, type: 'poi', views: ['rift'], day: 5 },
+      Gilgil: { id: 'Gilgil', name: 'Gilgil', short: 'Gilgil', sub: 'Διέλευση προς Νακούρου', gmap: 'Gilgil, Kenya', lat: -0.4950, lon: 36.3220, type: 'city_small', views: ['rift'], day: 6 },
+      Nakuru: { id: 'Nakuru', name: 'Λίμνη Νακούρου', short: 'Λ. Νακούρου', sub: 'Εθνικό Πάρκο · ροζ φλαμίνγκο & 400+ είδη πτηνών', gmap: 'Lake Nakuru National Park, Kenya', lat: -0.3609, lon: 36.0885, type: 'poi', color: '#ec4899', views: ['kenya', 'rift'], day: 6 },
+      MYD: { id: 'MYD', name: 'Αεροδρόμιο Μαλίντι (MYD)', short: 'Μαλίντι (MYD)', sub: 'Εσωτερικές πτήσεις Ναϊρόμπι ↔ Μαλίντι', gmap: 'Malindi Airport, Kenya', lat: -3.2293, lon: 40.1017, type: 'airport', views: ['kenya', 'coast'], day: 7 },
+      TemplePoint: { id: 'TemplePoint', name: 'Temple Point Resort', short: 'Temple Point', sub: 'Ξενοδοχείο · 2 νύχτες (Watamu / Mida Creek)', gmap: 'Temple Point Resort, Watamu, Kenya', lat: -3.3426, lon: 40.0274, type: 'hotel', hotelId: 'watamu', views: ['kenya', 'coast'], day: 7 },
+      MarinePark: { id: 'MarinePark', name: 'Watamu Marine Park', short: 'Marine Park', sub: 'Κοραλλιογενής ύφαλος · snorkeling & καταδύσεις', gmap: 'Watamu Marine National Park, Kenya', lat: -3.3678, lon: 40.0164, type: 'poi', color: '#14b8a6', views: ['coast'], day: 8 }
     };
 
     const PARK_POLYGONS = [
@@ -1036,11 +1036,13 @@
       });
     }
 
-    function gmapsUrl(lat, lon) {
-      return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}`;
+    function gmapsUrl(pt) {
+      const q = pt.gmap || `${pt.lat.toFixed(5)},${pt.lon.toFixed(5)}`;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     }
-    function gmapsDirUrl(lat, lon) {
-      return `https://www.google.com/maps/dir/?api=1&destination=${lat.toFixed(5)},${lon.toFixed(5)}`;
+    function gmapsDirUrl(pt) {
+      const q = pt.gmap || `${pt.lat.toFixed(5)},${pt.lon.toFixed(5)}`;
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
     }
     let pendingPopupId = null;
 
@@ -1181,11 +1183,11 @@
             <div class="poi-sub">${pt.sub}</div>
             <div class="poi-coords">${coordsTxt}</div>
             <div class="poi-actions">
-              <a class="poi-btn-primary" href="${gmapsUrl(pt.lat, pt.lon)}" target="_blank" rel="noopener">
+              <a class="poi-btn-primary" href="${gmapsUrl(pt)}" target="_blank" rel="noopener">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
                 Google Maps ↗
               </a>
-              <a class="poi-btn-secondary" href="${gmapsDirUrl(pt.lat, pt.lon)}" target="_blank" rel="noopener">Οδηγίες ↗</a>
+              <a class="poi-btn-secondary" href="${gmapsDirUrl(pt)}" target="_blank" rel="noopener">Οδηγίες ↗</a>
             </div>
           </div>
         `, { autoPan: true, autoPanPadding: [24, 60], offset: [0, -Math.round(size / 2)] });
@@ -1394,7 +1396,7 @@
               <div class="hotel-foot">
                 <button type="button" data-focus-day="${h.day}" style="font-weight:600;color:var(--primary)">Δες στον χάρτη</button>
                 <span style="display:flex;gap:0.55rem">
-                  <a href="${gmapsUrl(p.lat, p.lon)}" target="_blank" rel="noopener">Maps ↗</a>
+                  <a href="${gmapsUrl(p)}" target="_blank" rel="noopener">Maps ↗</a>
                   <a href="${h.url}" target="_blank" rel="noopener">Site ↗</a>
                 </span>
               </div>
